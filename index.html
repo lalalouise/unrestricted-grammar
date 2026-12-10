@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unrestricted Grammar (Tata Bahasa Tipe 0) — Belia Atalie Muthmainnah</title>
+  <title>Teori Bahasa Formal & Automata — Belia Atalie Muthmainnah</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
@@ -32,6 +32,8 @@
             deepBlue: '#2B6CB0',
             pastelPink: '#FBD5E2',
             blushPink: '#FCE7F3',
+            pastelPurple: '#E9D5FF',
+            pastelYellow: '#FEF9C3',
             mintSoft: '#DCFCE7',
             mintAccent: '#BBF7D0',
             tabbyBeige: '#EAD2BC',
@@ -43,7 +45,7 @@
   </script>
 
   <style>
-    /* Dominant Soft Sky-Blue Page Background (Clean without floating mid-screen elements) */
+    /* Dominant Soft Sky-Blue Page Background */
     body {
       background-color: #E3F1FC;
       background-image:
@@ -90,6 +92,12 @@
       left: 32px;
       transform: rotate(-3deg);
     }
+    .washi-tape-purple::before {
+      background-color: rgba(233, 213, 255, 0.92);
+      left: auto;
+      right: 32px;
+      transform: rotate(3deg);
+    }
 
     /* Soft Hand-Drawn Card Styling with Delicate 1px Borders */
     .doodle-box {
@@ -127,7 +135,28 @@
       border-width: 1px !important;
     }
 
-    /* Cute gentle floating & ear wiggle animations for Bilu character */
+    /* Active Top Nav Tab Highlight */
+    .nav-tab-active {
+      box-shadow: 0 3px 0 rgba(92, 68, 51, 0.35), 0 4px 10px rgba(163, 191, 209, 0.35);
+      transform: translateY(-1px);
+      outline: 2px solid rgba(92, 68, 51, 0.38);
+      outline-offset: 1px;
+    }
+
+    /* Page View Transition */
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cute gentle floating & ear wiggle animations */
     @keyframes floatGentle {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -170,695 +199,1349 @@
 </head>
 <body class="antialiased selection:bg-pastelPink selection:text-cocoa">
 
-  <!-- Clean Pastel Sky-Blue Background Layer (No Floating Mid-Screen Elements) -->
+  <!-- Clean Pastel Sky-Blue Background Layer -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
 
-  <!-- Sticky Top Navigation Bar -->
+  <!-- Sticky Top Navigation Bar (4 Main Pages) -->
   <header class="sticky top-0 z-40 bg-[#F6FBFF]/95 backdrop-blur-sm border-b border-[rgba(110,86,70,0.35)] px-4 py-3 shadow-[0_3px_12px_rgba(163,191,209,0.25)]">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 group">
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 group text-left cursor-pointer">
         <span class="w-10 h-10 rounded-full bg-babyBlue border border-[#5C4433] flex items-end justify-center overflow-hidden group-hover:scale-105 transition shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-          <!-- Cute Mini SVG Portrait of Bilu (White Bunny in Pastel Blue Dress) -->
+          <!-- Cute Mini SVG Portrait of Bilu -->
           <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Profil Mini Bilu">
-            <!-- Left & Right Bunny Ears -->
             <path d="M36 42 C29 15, 35 6, 42 10 C47 13, 46 29, 44 42 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M38 38 C34 20, 37 14, 41 16 C44 18, 43 29, 42 38 Z" fill="#FBD5E2"/>
             <path d="M64 42 C71 15, 65 6, 58 10 C53 13, 54 29, 56 42 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M62 38 C66 20, 63 14, 59 16 C56 18, 57 29, 58 38 Z" fill="#FBD5E2"/>
-            <!-- Pastel Blue Dress Shoulders & White Collar -->
             <path d="M26 98 L32 72 C34 66, 66 66, 68 72 L74 98 Z" fill="#9BCBF0" stroke="#5A4436" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M39 68 C41 74, 48 75, 50 70 C52 75, 59 74, 61 68 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
             <circle cx="50" cy="71" r="2.2" fill="#2874A6"/>
-            <!-- Chubby Bunny Head -->
             <ellipse cx="50" cy="52" rx="23" ry="19" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2"/>
-            <!-- Blush Cheeks -->
             <ellipse cx="36" cy="56" rx="4.5" ry="2.8" fill="#F9A8C6" opacity="0.8"/>
             <ellipse cx="64" cy="56" rx="4.5" ry="2.8" fill="#F9A8C6" opacity="0.8"/>
-            <!-- Eyes & Smile -->
             <circle cx="41" cy="50" r="2.4" fill="#5A4436"/>
             <circle cx="59" cy="50" r="2.4" fill="#5A4436"/>
             <path d="M47 55 Q50 58 53 55" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round" fill="none"/>
           </svg>
         </span>
         <div>
-          <span class="font-display font-bold text-lg text-cocoa leading-none block">Unrestricted Grammar</span>
+          <span class="font-display font-bold text-lg text-cocoa leading-none block">Teori Bahasa & Automata</span>
           <span class="text-xs font-semibold text-cocoa/80">Belia Atalie Muthmainnah ✨</span>
         </div>
-      </a>
+      </button>
 
-      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold">
-        <a href="#video-penjelasan" class="px-3 py-1.5 rounded-full bg-[#E9D5FF] hover:bg-[#DDD6FE] border border-[#5C4433] transition">0. Video</a>
-        <a href="#pengertian" class="px-3 py-1.5 rounded-full bg-babyBlue hover:bg-white border border-[#5C4433] transition">1. Pengertian</a>
-        <a href="#chomsky" class="px-3 py-1.5 rounded-full bg-pastelPink/85 hover:bg-pastelPink border border-[#5C4433] transition">2. Hierarki Chomsky</a>
-        <a href="#produksi" class="px-3 py-1.5 rounded-full bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#5C4433] transition">3. Aturan Produksi</a>
-        <a href="#turing" class="px-3 py-1.5 rounded-full bg-mintSoft hover:bg-mintAccent border border-[#5C4433] transition">4. Turing Machine</a>
-        <a href="#kuis" class="px-3 py-1.5 rounded-full bg-white hover:bg-babyBlue/60 border border-[#5C4433] transition">5. Uji Pemahaman</a>
+      <!-- Main 4-Page Navigation Menu -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold" aria-label="Menu Utama">
+        <button type="button" onclick="navigateTo('home')" id="nav-btn-home" class="px-3.5 py-1.5 rounded-full bg-pastelPurple hover:bg-[#DDD6FE] border border-[#5C4433] transition cursor-pointer">
+          🏠 Home
+        </button>
+        <button type="button" onclick="navigateTo('cfl')" id="nav-btn-cfl" class="px-3.5 py-1.5 rounded-full bg-pastelPink/85 hover:bg-pastelPink border border-[#5C4433] transition cursor-pointer">
+          📚 Context-Free Language
+        </button>
+        <button type="button" onclick="navigateTo('unrestricted')" id="nav-btn-unrestricted" class="px-3.5 py-1.5 rounded-full bg-babyBlue hover:bg-skySoft border border-[#5C4433] transition cursor-pointer">
+          🐇 Unrestricted Grammar
+        </button>
+        <button type="button" onclick="navigateTo('pemanfaatan')" id="nav-btn-pemanfaatan" class="px-3.5 py-1.5 rounded-full bg-mintSoft hover:bg-mintAccent border border-[#5C4433] transition cursor-pointer">
+          ⚙️ Pemanfaatan Automata
+        </button>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-16">
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20">
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-10 relative overflow-visible">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- Left Text Column -->
-        <div class="lg:col-span-7 space-y-5">
-          <!-- Presenter Badge -->
-          <div class="inline-flex flex-wrap items-center gap-2 bg-creamBeige/80 px-4 py-2 doodle-box-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-mintAccent border border-[#5C4433]"></span>
-            <span class="text-xs sm:text-sm font-bold text-cocoa">
-              Disusun oleh: <span class="underline decoration-deepBlue decoration-2">Belia Atalie Muthmainnah</span> — NIM: <span class="bg-babyBlue/85 px-2 py-0.5 rounded-md border border-[#5C4433]">D121251053</span>
-            </span>
-          </div>
-
-          <h1 class="font-display text-3xl sm:text-5xl font-bold text-cocoa leading-tight">
-            Unrestricted Grammar
-            <span class="block text-xl sm:text-3xl mt-1 text-deepBlue">(Tata Bahasa Tipe 0)</span>
-          </h1>
-
-          <p class="text-base sm:text-lg leading-relaxed text-cocoa/95 font-medium">
-            Bagaimana cara komputer memahami bahasa dan menjalankan instruksi tanpa batas aturan panjang? Halaman interaktif ini mengulas konsep <strong>Unrestricted Grammar</strong> secara runtut: mulai dari pengertian dasar, perbedaannya dalam Klasifikasi Chomsky, cara kerja aturan produksi <code class="bg-creamBeige px-2 py-0.5 rounded border border-[#5C4433] font-bold">α → β</code>, hingga simulasi mesin pengenalnya yaitu <strong>Turing Machine</strong>.
-          </p>
-
-          <!-- Interactive Bunny Speech Bubble -->
-          <div class="bg-creamBeige/65 doodle-box-sm p-4 flex items-start gap-3">
-            <span class="shrink-0 px-2.5 py-1 rounded-full bg-babyBlue border border-[#5C4433] font-display font-bold text-xs">
-              🐰 Bilu
-            </span>
-            <p id="hero-bunny-speech" class="text-sm sm:text-base font-medium text-cocoa">
-              "Halo! Saya Bilu. Klik tombol di bawah untuk mulai menjelajahi materi atau ganti tips belajar dari saya!"
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#video-penjelasan" class="doodle-btn bg-babyBlue hover:bg-white px-6 py-3 font-display font-bold text-cocoa text-base inline-flex items-center gap-2">
-              🎬 Tonton Video & Mulai Belajar ↓
-            </a>
-            <button onclick="cycleBunnyTip()" class="doodle-btn bg-pastelPink hover:bg-pastelPink/80 px-5 py-3 font-display font-bold text-cocoa text-base inline-flex items-center gap-2 cursor-pointer">
-              ✨ Tips Singkat Bilu
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Character Cast Column (Main Character: White Bunny in Blue Dress + Side Characters) -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center">
-          <div class="relative w-full max-w-sm bg-cream doodle-box p-4 flex flex-col items-center">
-            <!-- Cute Ribbon Sticker on Portrait Card -->
-            <span class="absolute -top-3.5 -left-3.5 px-2.5 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs shadow-[0_2px_6px_rgba(163,191,209,0.25)] -rotate-6">
-              ★ MC Bilu
-            </span>
-            <!-- Circular Sky Blue Backdrop -->
-            <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-babyBlue border border-[#5C4433] flex items-end justify-center overflow-hidden relative shadow-inner">
-              <!-- Subtle sparkles inside portrait circle -->
-              <svg class="w-6 h-6 text-pastelPink absolute top-6 left-8 animate-twinkle" viewBox="0 0 64 64" fill="currentColor">
-                <path d="M32 4 L39 23 L59 24 L43 37 L48 56 L32 45 L16 56 L21 37 L5 24 L25 23 Z"/>
-              </svg>
-              <svg class="w-5 h-5 text-white absolute top-10 right-9 animate-twinkle" style="animation-delay:0.8s" viewBox="0 0 64 64" fill="currentColor">
-                <path d="M32 4 L39 23 L59 24 L43 37 L48 56 L32 45 L16 56 L21 37 L5 24 L25 23 Z"/>
-              </svg>
-              <svg class="w-4 h-4 text-mintSoft absolute top-16 left-16 animate-twinkle" style="animation-delay:1.3s" viewBox="0 0 48 48" fill="currentColor">
-                <path d="M24 2 L28 20 L46 24 L28 28 L24 46 L20 28 L2 24 L20 20 Z"/>
-              </svg>
-
-              <!-- MAIN CHARACTER SVG: Cute White Bunny in Pastel Blue Dress -->
-              <svg class="w-60 h-64 animate-float" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karakter Utama Kelinci Putih Memakai Dress Biru">
-                <!-- Left Ear -->
-                <g class="animate-ear">
-                  <path d="M88 95 C72 35, 86 15, 102 22 C114 28, 112 65, 108 95 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M92 86 C82 44, 90 30, 99 34 C106 38, 105 64, 102 86 Z" fill="#FBD5E2"/>
-                </g>
-                <!-- Right Ear -->
-                <g class="animate-ear" style="animation-delay: 0.4s;">
-                  <path d="M152 95 C168 35, 154 15, 138 22 C126 28, 128 65, 132 95 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M148 86 C158 44, 150 30, 141 34 C134 38, 135 64, 138 86 Z" fill="#FBD5E2"/>
-                </g>
-
-                <!-- Pastel Blue Dress Body -->
-                <path d="M72 245 L82 172 C85 158, 155 158, 158 172 L168 245 Z" fill="#9BCBF0" stroke="#5A4436" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Dress Pleat Lines -->
-                <path d="M104 185 L100 243" stroke="#5A4436" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M136 185 L140 243" stroke="#5A4436" stroke-width="1.6" stroke-linecap="round"/>
-                <!-- White Peter Pan Collar -->
-                <path d="M95 162 C98 176, 115 178, 120 166 C125 178, 142 176, 145 162 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
-                <!-- Cute Blue Ribbon Bow on Collar -->
-                <path d="M120 168 L110 162 L110 174 Z" fill="#2874A6" stroke="#5A4436" stroke-width="1.4" stroke-linejoin="round"/>
-                <path d="M120 168 L130 162 L130 174 Z" fill="#2874A6" stroke="#5A4436" stroke-width="1.4" stroke-linejoin="round"/>
-                <circle cx="120" cy="168" r="3.5" fill="#FBD5E2" stroke="#5A4436" stroke-width="1.4"/>
-
-                <!-- Left & Right Cute White Paws -->
-                <ellipse cx="74" cy="196" rx="14" ry="18" transform="rotate(22 74 196)" fill="#FFFFFF" stroke="#5A4436" stroke-width="2"/>
-                <ellipse cx="166" cy="196" rx="14" ry="18" transform="rotate(-22 166 196)" fill="#FFFFFF" stroke="#5A4436" stroke-width="2"/>
-
-                <!-- Chubby Bunny Head -->
-                <ellipse cx="120" cy="122" rx="54" ry="44" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2"/>
-
-                <!-- Rosy Blush Cheeks -->
-                <ellipse cx="86" cy="130" rx="11" ry="7" fill="#F9A8C6" opacity="0.78"/>
-                <line x1="82" y1="132" x2="85" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="88" y1="132" x2="91" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
-
-                <ellipse cx="154" cy="130" rx="11" ry="7" fill="#F9A8C6" opacity="0.78"/>
-                <line x1="150" y1="132" x2="153" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="156" y1="132" x2="159" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
-
-                <!-- Cute Round Dark Brown Eyes -->
-                <circle cx="98" cy="118" r="5.2" fill="#5A4436"/>
-                <circle cx="96.5" cy="116" r="1.8" fill="#FFFFFF"/>
-                <circle cx="142" cy="118" r="5.2" fill="#5A4436"/>
-                <circle cx="140.5" cy="116" r="1.8" fill="#FFFFFF"/>
-
-                <!-- Little Bunny Nose & Smile -->
-                <path d="M116 125 Q120 129 124 125" fill="#F9A8C6" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M112 132 Q116 137 120 132 Q124 137 128 132" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              </svg>
-            </div>
-
-            <!-- Side Characters Mini Cast Row below Main Character -->
-            <div class="mt-4 w-full flex items-center justify-around gap-2 pt-2">
-              <!-- Side Character 1: Tabby Cat with Pink Glasses -->
-              <div class="flex items-center gap-2 bg-pastelPink/40 px-3 py-1.5 rounded-2xl border border-[#6E5646]">
-                <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" aria-label="Kucing Tabby Berkacamata Pink">
-                  <path d="M22 36 L18 14 L38 24 Z" fill="#9C6B43" stroke="#5A4436" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M78 36 L82 14 L62 24 Z" fill="#9C6B43" stroke="#5A4436" stroke-width="2" stroke-linejoin="round"/>
-                  <ellipse cx="50" cy="54" rx="34" ry="29" fill="#EAD2BC" stroke="#5A4436" stroke-width="2"/>
-                  <path d="M43 27 L45 36 M50 26 L50 37 M57 27 L55 36" stroke="#9C6B43" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M35 66 Q50 50 65 66 Q50 78 35 66 Z" fill="#FFFFFF"/>
-                  <circle cx="37" cy="53" r="3.8" fill="#5A4436"/>
-                  <circle cx="63" cy="53" r="3.8" fill="#5A4436"/>
-                  <circle cx="37" cy="53" r="11" stroke="#F4A6C1" stroke-width="2.5" fill="none"/>
-                  <circle cx="63" cy="53" r="11" stroke="#F4A6C1" stroke-width="2.5" fill="none"/>
-                  <line x1="48" y1="53" x2="52" y2="53" stroke="#F4A6C1" stroke-width="2.5"/>
-                  <ellipse cx="26" cy="61" rx="6" ry="4" fill="#F9A8C6"/>
-                  <ellipse cx="74" cy="61" rx="6" ry="4" fill="#F9A8C6"/>
-                  <path d="M45 63 Q50 67 55 63" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M34 79 L66 79 L50 93 Z" fill="#B9DDF5" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
-                </svg>
-                <div class="text-xs leading-tight">
-                  <span class="font-display font-bold block text-cocoa">Mochi</span>
-                  <span class="text-cocoa/75">Asisten Peneliti</span>
-                </div>
-              </div>
-
-              <!-- Side Character 2: Cute Pastel Yellow Chick -->
-              <div class="flex items-center gap-2 bg-mintSoft/80 px-3 py-1.5 rounded-2xl border border-[#6E5646]">
-                <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" aria-label="Anak Ayam Kuning Pastel">
-                  <path d="M47 22 Q43 10 50 15 Q56 9 54 22" stroke="#5A4436" stroke-width="2" stroke-linecap="round" fill="none"/>
-                  <ellipse cx="50" cy="56" rx="30" ry="28" fill="#FFF2B2" stroke="#5A4436" stroke-width="2"/>
-                  <path d="M21 54 Q12 60 22 67" fill="#FFE680" stroke="#5A4436" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M79 54 Q88 60 78 67" fill="#FFE680" stroke="#5A4436" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="39" cy="50" r="3.6" fill="#5A4436"/>
-                  <circle cx="61" cy="50" r="3.6" fill="#5A4436"/>
-                  <ellipse cx="30" cy="57" rx="5.5" ry="3.5" fill="#F9A8C6"/>
-                  <ellipse cx="70" cy="57" rx="5.5" ry="3.5" fill="#F9A8C6"/>
-                  <polygon points="45,56 55,56 50,63" fill="#F5A623" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
-                </svg>
-                <div class="text-xs leading-tight">
-                  <span class="font-display font-bold block text-cocoa">Pip</span>
-                  <span class="text-cocoa/75">Pembawa Simbol</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 00: VIDEO PENJELASAN ==================== -->
-    <section id="video-penjelasan" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-pastelPink border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-            00
-          </span>
-          <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Video Penjelasan Unrestricted Grammar</h2>
-            <p class="text-sm font-semibold text-cocoa/80">Tonton Video Animasi Penjelasan Sebelum Masuk ke Materi Interaktif</p>
-          </div>
-        </div>
-        <div class="hidden sm:flex items-center gap-2 bg-babyBlue/85 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
-          <span class="text-base">🐰</span>
-          <span class="font-display font-bold text-xs text-cocoa">Video Google Drive • Animasi Lengkap</span>
-        </div>
-      </div>
-
-      <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-mint p-6 sm:p-8 space-y-6">
-        <!-- Friendly Bilu Intro Callout -->
-        <div class="bg-creamBeige/75 doodle-box-sm p-4 flex items-start sm:items-center gap-3">
-          <span class="shrink-0 px-2.5 py-1 rounded-full bg-pastelPink border border-[#5C4433] font-display font-bold text-xs">
-            🐰 Bilu
-          </span>
-          <p class="text-sm sm:text-base font-medium text-cocoa">
-            "Tonton dulu penjelasan lengkap dari <strong>Belia Atalie Muthmainnah</strong> sebelum masuk ke simulasi materi di bawah!"
-          </p>
-        </div>
-
-        <!-- 16:9 Pastel Video Frame (Google Drive Embed) -->
-        <div class="space-y-2.5">
-          <div class="relative rounded-3xl overflow-hidden border border-[#A89588] bg-skyPolka shadow-[0_4px_14px_rgba(163,191,209,0.28)] aspect-video">
-            <iframe
-              id="intro-lesson-video"
-              src="https://drive.google.com/file/d/1kXcVerM9qNmOXfbEwy1w9350ODf8IvKW/preview"
-              class="w-full h-full border-0 block"
-              allow="autoplay; fullscreen"
-              allowfullscreen
-              title="Video Penjelasan Unrestricted Grammar (Tata Bahasa Tipe 0)"
-            ></iframe>
-          </div>
-          <p class="text-xs sm:text-sm font-medium text-cocoa/80">
-            Pemutar bermasalah? <a href="https://drive.google.com/file/d/1kXcVerM9qNmOXfbEwy1w9350ODf8IvKW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="font-bold text-deepBlue underline decoration-1 hover:text-cocoa transition">Buka video di Google Drive.</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 1: PENGERTIAN UNRESTRICTED GRAMMAR ==================== -->
-    <section id="pengertian" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-            01
-          </span>
-          <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Apa Itu Unrestricted Grammar?</h2>
-            <p class="text-sm font-semibold text-cocoa/80">Konsep Dasar & Mengapa Disebut "Tanpa Pembatasan"</p>
-          </div>
-        </div>
-        <div class="hidden sm:flex items-center gap-2 bg-mintSoft px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
-          <span class="text-base">🐥</span>
-          <span class="font-display font-bold text-xs text-cocoa">Pip: "Variabel & Terminal!"</span>
-        </div>
-      </div>
-
-      <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-pink p-6 sm:p-8 space-y-6">
-        <p class="text-base sm:text-lg leading-relaxed text-cocoa">
-          Dalam ilmu komputer, sebuah <strong>tata bahasa formal (formal grammar)</strong> adalah sekumpulan aturan untuk menyusun rangkaian karakter atau kata—yang disebut <strong>string</strong>. <strong>Unrestricted Grammar</strong> (atau <strong>Tata Bahasa Tipe 0</strong>) adalah sistem aturan pembentukan bahasa yang paling bebas dan paling kuat karena <strong>tidak memiliki batasan panjang</strong> selama proses penurunan string berlangsung.
-        </p>
-
-        <!-- Two Fundamental Components Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Variable Card -->
-          <div class="doodle-box-sm bg-pastelPink/45 p-5 flex items-start gap-4">
-            <div class="w-14 h-14 shrink-0 rounded-2xl bg-pastelPink border border-[#6E5646] flex items-center justify-center font-display font-bold text-2xl text-cocoa">
-              S, A
-            </div>
-            <div>
-              <h3 class="font-display font-bold text-lg text-cocoa">1. Simbol Variabel (Non-Terminal)</h3>
-              <p class="text-sm sm:text-base text-cocoa/95 mt-1 leading-relaxed">
-                Simbol sementara yang sifatnya masih "hidup" dan dapat terus diubah atau diturunkan menjadi simbol lain. Umumnya ditulis menggunakan <strong>huruf kapital</strong> seperti <code class="bg-white px-1.5 py-0.5 rounded border border-[#6E5646] font-bold">S, A, B</code>.
-              </p>
-            </div>
-          </div>
-
-          <!-- Terminal Card -->
-          <div class="doodle-box-sm bg-babyBlue/50 p-5 flex items-start gap-4">
-            <div class="w-14 h-14 shrink-0 rounded-2xl bg-babyBlue border border-[#6E5646] flex items-center justify-center font-display font-bold text-2xl text-cocoa">
-              a, b
-            </div>
-            <div>
-              <h3 class="font-display font-bold text-lg text-cocoa">2. Simbol Terminal</h3>
-              <p class="text-sm sm:text-base text-cocoa/95 mt-1 leading-relaxed">
-                Simbol akhir pembentuk kata yang sudah paten dan tidak bisa diturunkan lagi. Umumnya ditulis menggunakan <strong>huruf kecil</strong> atau angka seperti <code class="bg-white px-1.5 py-0.5 rounded border border-[#6E5646] font-bold">a, b, c</code>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Why "Unrestricted"? Visual Highlight Box -->
-        <div class="doodle-box-sm bg-creamBeige/70 p-5 sm:p-6">
-          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="space-y-2 md:w-2/3">
-              <span class="inline-block px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs text-cocoa">
-                ★ KENAPA DISEBUT "UNRESTRICTED"?
-              </span>
-              <h3 class="font-display text-xl font-bold text-cocoa">Bebas Memanjang, Tetap, Maupun Menyusut!</h3>
-              <p class="text-sm sm:text-base text-cocoa/95 leading-relaxed">
-                Selama proses pembentukan string, rangkaian simbol boleh <strong>bertambah panjang</strong>, <strong>tetap sama panjangnya</strong>, atau justru <strong>menyusut lebih pendek</strong> (bahkan menghapus simbol tertentu). Kebebasan penuh ini membuat Unrestricted Grammar menghasilkan kelas bahasa <strong>Recursively Enumerable (RE)</strong> yang daya kerjanya setara dengan eksekusi program komputer secara penuh.
-              </p>
-            </div>
-
-            <!-- Visual Diagram of String Growing / Shrinking -->
-            <div class="md:w-1/3 w-full bg-creamWarm doodle-box-sm p-4 flex flex-col items-center text-center">
-              <div class="flex items-center gap-1.5 font-display font-bold text-sm">
-                <span class="px-2.5 py-1 bg-pastelPink/85 border border-[#5C4433] rounded-lg">a B c d</span>
-                <span>→</span>
-                <span class="px-2.5 py-1 bg-mintSoft border border-[#5C4433] rounded-lg">a c</span>
-              </div>
-              <span class="text-xs font-bold text-cocoa/80 mt-2">Panjang string boleh menyusut (4 → 2 simbol)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 2: PERBEDAAN DI KLASIFIKASI CHOMSKY ==================== -->
-    <section id="chomsky" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-            02
-          </span>
-          <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Perbedaan dengan 3 Grammar Lain (Klasifikasi Chomsky)</h2>
-            <p class="text-sm font-semibold text-cocoa/80">Klik setiap tingkatan menara untuk melihat perbandingan aturan dan batasannya</p>
-          </div>
-        </div>
-        <div class="hidden sm:flex items-center gap-2 bg-pastelPink/80 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
-          <span class="text-base">🐱</span>
-          <span class="font-display font-bold text-xs text-cocoa">Mochi: "Type 0 di puncak!"</span>
-        </div>
-      </div>
-
-      <div class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-8 space-y-8">
-        <!-- Interactive 4-Tier Chomsky Pyramid / Bar Chart -->
+    <!-- ========================================================================= -->
+    <!-- PAGE 1: HOME                                                              -->
+    <!-- ========================================================================= -->
+    <div id="page-home" class="page-view active space-y-12">
+      <!-- Hero Welcome Card -->
+      <section class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-10 relative overflow-visible">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Left: Interactive Pastel Tiers -->
-          <div class="lg:col-span-6 space-y-3">
-            <p class="text-xs font-bold uppercase tracking-wider text-cocoa/80 mb-2">Klik Tingkat Tata Bahasa (Puncak = Paling Bebas):</p>
+          <!-- Left Text Column -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 bg-creamBeige/80 px-4 py-2 doodle-box-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-mintAccent border border-[#5C4433]"></span>
+              <span class="text-xs sm:text-sm font-bold text-cocoa">
+                Disusun oleh: <span class="underline decoration-deepBlue decoration-2">Belia Atalie Muthmainnah</span> — NIM: <span class="bg-babyBlue/85 px-2 py-0.5 rounded-md border border-[#5C4433]">D121251053</span>
+              </span>
+            </div>
 
-            <button onclick="selectChomsky(0)" id="tier-btn-0" class="w-full text-left p-4 doodle-box-sm bg-babyBlue border border-[#5C4433] flex items-center justify-between cursor-pointer transition">
-              <div>
-                <span class="text-xs font-bold bg-white px-2 py-0.5 rounded-full border border-[#5C4433]">TYPE 0 — PUNCAK</span>
-                <h3 class="font-display font-bold text-lg text-cocoa mt-1">Unrestricted Grammar</h3>
-              </div>
-              <span class="font-display font-bold text-sm bg-white px-3 py-1 rounded-xl border border-[#5C4433]">Turing Machine</span>
-            </button>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-cocoa leading-tight">
+              Portal Belajar Interaktif
+              <span class="block text-xl sm:text-3xl mt-1 text-deepBlue">Teori Bahasa Formal & Automata</span>
+            </h1>
 
-            <button onclick="selectChomsky(1)" id="tier-btn-1" class="w-full text-left p-4 doodle-box-sm bg-pastelPink/80 hover:bg-pastelPink flex items-center justify-between cursor-pointer transition">
-              <div>
-                <span class="text-xs font-bold bg-white px-2 py-0.5 rounded-full border border-[#6E5646]">TYPE 1</span>
-                <h3 class="font-display font-bold text-lg text-cocoa mt-1">Context-Sensitive Grammar</h3>
-              </div>
-              <span class="font-display font-bold text-sm bg-white px-3 py-1 rounded-xl border border-[#6E5646]">LBA</span>
-            </button>
+            <p class="text-base sm:text-lg leading-relaxed text-cocoa/95 font-medium">
+              Selamat datang! Bersama <strong>Bilu</strong>, <strong>Mochi</strong>, dan <strong>Pip</strong>, kita akan menjelajahi bagaimana komputer mengenali struktur bahasa pemrograman, memproses aturan tata bahasa formal dari tingkat bebas konteks hingga tanpa pembatasan, serta penerapannya di dunia rekayasa perangkat lunak nyata.
+            </p>
 
-            <button onclick="selectChomsky(2)" id="tier-btn-2" class="w-full text-left p-4 doodle-box-sm bg-creamWarm hover:bg-white flex items-center justify-between cursor-pointer transition">
-              <div>
-                <span class="text-xs font-bold bg-babyBlue/75 px-2 py-0.5 rounded-full border border-[#6E5646]">TYPE 2</span>
-                <h3 class="font-display font-bold text-lg text-cocoa mt-1">Context-Free Grammar</h3>
-              </div>
-              <span class="font-display font-bold text-sm bg-babyBlue/65 px-3 py-1 rounded-xl border border-[#6E5646]">Pushdown Automaton</span>
-            </button>
+            <!-- Interactive Mascot Speech -->
+            <div class="bg-creamBeige/65 doodle-box-sm p-4 flex items-start gap-3">
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-babyBlue border border-[#5C4433] font-display font-bold text-xs">
+                🐰 Bilu
+              </span>
+              <p id="home-bunny-speech" class="text-sm sm:text-base font-medium text-cocoa">
+                "Halo! Pilih salah satu modul pembelajaran di bawah atau gunakan menu di atas untuk mulai belajar bersama saya, Mochi, dan Pip!"
+              </p>
+            </div>
 
-            <button onclick="selectChomsky(3)" id="tier-btn-3" class="w-full text-left p-4 doodle-box-sm bg-mintSoft hover:bg-mintAccent/70 flex items-center justify-between cursor-pointer transition">
-              <div>
-                <span class="text-xs font-bold bg-white px-2 py-0.5 rounded-full border border-[#6E5646]">TYPE 3 — DASAR</span>
-                <h3 class="font-display font-bold text-lg text-cocoa mt-1">Regular Grammar</h3>
-              </div>
-              <span class="font-display font-bold text-sm bg-white px-3 py-1 rounded-xl border border-[#6E5646]">Finite Automaton</span>
-            </button>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="navigateTo('cfl')" class="doodle-btn bg-pastelPink hover:bg-pastelPink/80 px-5 py-3 font-display font-bold text-cocoa text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer">
+                📚 Mulai: Context-Free Language
+              </button>
+              <button type="button" onclick="navigateTo('unrestricted')" class="doodle-btn bg-babyBlue hover:bg-skySoft px-5 py-3 font-display font-bold text-cocoa text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer">
+                🐇 Unrestricted Grammar
+              </button>
+              <button type="button" onclick="navigateTo('pemanfaatan')" class="doodle-btn bg-mintSoft hover:bg-mintAccent px-5 py-3 font-display font-bold text-cocoa text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer">
+                ⚙️ Pemanfaatan di Dunia Nyata
+              </button>
+            </div>
           </div>
 
-          <!-- Right: Detail Card updated dynamically -->
-          <div class="lg:col-span-6">
-            <div id="chomsky-detail-card" class="doodle-box bg-cream p-6 space-y-4">
-              <!-- Populated by JS -->
+          <!-- Right Character Cast Column -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-sm bg-cream doodle-box p-4 flex flex-col items-center">
+              <span class="absolute -top-3.5 -left-3.5 px-2.5 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs shadow-[0_2px_6px_rgba(163,191,209,0.25)] -rotate-6">
+                ★ MC Bilu
+              </span>
+              <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-babyBlue border border-[#5C4433] flex items-end justify-center overflow-hidden relative shadow-inner">
+                <svg class="w-6 h-6 text-pastelPink absolute top-6 left-8 animate-twinkle" viewBox="0 0 64 64" fill="currentColor">
+                  <path d="M32 4 L39 23 L59 24 L43 37 L48 56 L32 45 L16 56 L21 37 L5 24 L25 23 Z"/>
+                </svg>
+                <svg class="w-5 h-5 text-white absolute top-10 right-9 animate-twinkle" style="animation-delay:0.8s" viewBox="0 0 64 64" fill="currentColor">
+                  <path d="M32 4 L39 23 L59 24 L43 37 L48 56 L32 45 L16 56 L21 37 L5 24 L25 23 Z"/>
+                </svg>
+                <svg class="w-4 h-4 text-mintSoft absolute top-16 left-16 animate-twinkle" style="animation-delay:1.3s" viewBox="0 0 48 48" fill="currentColor">
+                  <path d="M24 2 L28 20 L46 24 L28 28 L24 46 L20 28 L2 24 L20 20 Z"/>
+                </svg>
+
+                <!-- MAIN CHARACTER SVG: Bilu -->
+                <svg class="w-60 h-64 animate-float" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karakter Utama Bilu">
+                  <g class="animate-ear">
+                    <path d="M88 95 C72 35, 86 15, 102 22 C114 28, 112 65, 108 95 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M92 86 C82 44, 90 30, 99 34 C106 38, 105 64, 102 86 Z" fill="#FBD5E2"/>
+                  </g>
+                  <g class="animate-ear" style="animation-delay: 0.4s;">
+                    <path d="M152 95 C168 35, 154 15, 138 22 C126 28, 128 65, 132 95 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M148 86 C158 44, 150 30, 141 34 C134 38, 135 64, 138 86 Z" fill="#FBD5E2"/>
+                  </g>
+                  <path d="M72 245 L82 172 C85 158, 155 158, 158 172 L168 245 Z" fill="#9BCBF0" stroke="#5A4436" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M104 185 L100 243" stroke="#5A4436" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M136 185 L140 243" stroke="#5A4436" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M95 162 C98 176, 115 178, 120 166 C125 178, 142 176, 145 162 Z" fill="#FFFFFF" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M120 168 L110 162 L110 174 Z" fill="#2874A6" stroke="#5A4436" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M120 168 L130 162 L130 174 Z" fill="#2874A6" stroke="#5A4436" stroke-width="1.4" stroke-linejoin="round"/>
+                  <circle cx="120" cy="168" r="3.5" fill="#FBD5E2" stroke="#5A4436" stroke-width="1.4"/>
+                  <ellipse cx="74" cy="196" rx="14" ry="18" transform="rotate(22 74 196)" fill="#FFFFFF" stroke="#5A4436" stroke-width="2"/>
+                  <ellipse cx="166" cy="196" rx="14" ry="18" transform="rotate(-22 166 196)" fill="#FFFFFF" stroke="#5A4436" stroke-width="2"/>
+                  <ellipse cx="120" cy="122" rx="54" ry="44" fill="#FFFFFF" stroke="#5A4436" stroke-width="2.2"/>
+                  <ellipse cx="86" cy="130" rx="11" ry="7" fill="#F9A8C6" opacity="0.78"/>
+                  <line x1="82" y1="132" x2="85" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="88" y1="132" x2="91" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="154" cy="130" rx="11" ry="7" fill="#F9A8C6" opacity="0.78"/>
+                  <line x1="150" y1="132" x2="153" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="156" y1="132" x2="159" y2="127" stroke="#E06D96" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="98" cy="118" r="5.2" fill="#5A4436"/>
+                  <circle cx="96.5" cy="116" r="1.8" fill="#FFFFFF"/>
+                  <circle cx="142" cy="118" r="5.2" fill="#5A4436"/>
+                  <circle cx="140.5" cy="116" r="1.8" fill="#FFFFFF"/>
+                  <path d="M116 125 Q120 129 124 125" fill="#F9A8C6" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M112 132 Q116 137 120 132 Q124 137 128 132" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+
+              <!-- Side Characters Row -->
+              <div class="mt-4 w-full flex items-center justify-around gap-2 pt-2">
+                <div class="flex items-center gap-2 bg-pastelPink/40 px-3 py-1.5 rounded-2xl border border-[#6E5646]">
+                  <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" aria-label="Mochi">
+                    <path d="M22 36 L18 14 L38 24 Z" fill="#9C6B43" stroke="#5A4436" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M78 36 L82 14 L62 24 Z" fill="#9C6B43" stroke="#5A4436" stroke-width="2" stroke-linejoin="round"/>
+                    <ellipse cx="50" cy="54" rx="34" ry="29" fill="#EAD2BC" stroke="#5A4436" stroke-width="2"/>
+                    <path d="M43 27 L45 36 M50 26 L50 37 M57 27 L55 36" stroke="#9C6B43" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M35 66 Q50 50 65 66 Q50 78 35 66 Z" fill="#FFFFFF"/>
+                    <circle cx="37" cy="53" r="3.8" fill="#5A4436"/>
+                    <circle cx="63" cy="53" r="3.8" fill="#5A4436"/>
+                    <circle cx="37" cy="53" r="11" stroke="#F4A6C1" stroke-width="2.5" fill="none"/>
+                    <circle cx="63" cy="53" r="11" stroke="#F4A6C1" stroke-width="2.5" fill="none"/>
+                    <line x1="48" y1="53" x2="52" y2="53" stroke="#F4A6C1" stroke-width="2.5"/>
+                    <ellipse cx="26" cy="61" rx="6" ry="4" fill="#F9A8C6"/>
+                    <ellipse cx="74" cy="61" rx="6" ry="4" fill="#F9A8C6"/>
+                    <path d="M45 63 Q50 67 55 63" stroke="#5A4436" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M34 79 L66 79 L50 93 Z" fill="#B9DDF5" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="text-xs leading-tight">
+                    <span class="font-display font-bold block text-cocoa">Mochi</span>
+                    <span class="text-cocoa/75">Asisten Peneliti</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-mintSoft/80 px-3 py-1.5 rounded-2xl border border-[#6E5646]">
+                  <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" aria-label="Pip">
+                    <path d="M47 22 Q43 10 50 15 Q56 9 54 22" stroke="#5A4436" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="50" cy="56" rx="30" ry="28" fill="#FFF2B2" stroke="#5A4436" stroke-width="2"/>
+                    <path d="M21 54 Q12 60 22 67" fill="#FFE680" stroke="#5A4436" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M79 54 Q88 60 78 67" fill="#FFE680" stroke="#5A4436" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="39" cy="50" r="3.6" fill="#5A4436"/>
+                    <circle cx="61" cy="50" r="3.6" fill="#5A4436"/>
+                    <ellipse cx="30" cy="57" rx="5.5" ry="3.5" fill="#F9A8C6"/>
+                    <ellipse cx="70" cy="57" rx="5.5" ry="3.5" fill="#F9A8C6"/>
+                    <polygon points="45,56 55,56 50,63" fill="#F5A623" stroke="#5A4436" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="text-xs leading-tight">
+                    <span class="font-display font-bold block text-cocoa">Pip</span>
+                    <span class="text-cocoa/75">Pembawa Simbol</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Summary Comparison Table -->
-        <div class="overflow-x-auto doodle-box-sm bg-creamWarm">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-babyBlue border-b border-[#5C4433] font-display text-cocoa">
-                <th class="p-3.5">Tipe</th>
-                <th class="p-3.5">Nama Tata Bahasa</th>
-                <th class="p-3.5">Bentuk & Batasan Aturan</th>
-                <th class="p-3.5">Mesin Pengenal</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#5C4433]/20 font-medium">
-              <tr class="bg-skyPolka/55 font-bold">
-                <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-babyBlue border border-[#5C4433] text-xs">Type 0</span></td>
-                <td class="p-3.5">Unrestricted Grammar</td>
-                <td class="p-3.5"><code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">α → β</code> (Tanpa batasan panjang; α memuat ≥ 1 variabel)</td>
-                <td class="p-3.5">Turing Machine (TM)</td>
-              </tr>
-              <tr class="bg-creamWarm">
-                <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">Type 1</span></td>
-                <td class="p-3.5">Context-Sensitive</td>
-                <td class="p-3.5"><code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">αAβ → αγβ</code> (Tidak boleh menyusut: <code class="font-bold">|α| ≤ |β|</code>)</td>
-                <td class="p-3.5">Linear-Bounded Automaton (LBA)</td>
-              </tr>
-              <tr class="bg-white">
-                <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-skySoft border border-[#5C4433] text-xs font-bold">Type 2</span></td>
-                <td class="p-3.5">Context-Free</td>
-                <td class="p-3.5"><code class="bg-creamWarm px-1.5 py-0.5 rounded border border-[#5C4433]">A → α</code> (Sisi kiri wajib 1 variabel tunggal)</td>
-                <td class="p-3.5">Pushdown Automaton (PDA)</td>
-              </tr>
-              <tr class="bg-creamWarm">
-                <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-mintSoft border border-[#5C4433] text-xs font-bold">Type 3</span></td>
-                <td class="p-3.5">Regular Grammar</td>
-                <td class="p-3.5"><code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">A → aB</code> atau <code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">A → a</code> (Paling ketat)</td>
-                <td class="p-3.5">Finite Automaton (DFA / NFA)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 3: CARA KERJA ATURAN PRODUKSI ==================== -->
-    <section id="produksi" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-pastelPink border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-            03
-          </span>
+      <!-- Module Directory Cards -->
+      <section class="space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Bagaimana Aturan Produksi Bekerja?</h2>
-            <p class="text-sm font-semibold text-cocoa/80">Mekanisme Pencocokan Pola α → β & Simulasi Pergeseran Penanda</p>
-          </div>
-        </div>
-        <div class="hidden sm:flex items-center gap-2 bg-babyBlue/80 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
-          <span class="text-base">🐰</span>
-          <span class="font-display font-bold text-xs text-cocoa">Bilu: "Cek α wajib punya variabel!"</span>
-        </div>
-      </div>
-
-      <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-pink p-6 sm:p-8 space-y-8">
-        <!-- Formula Anatomy -->
-        <div class="doodle-box-sm bg-creamBeige/65 p-6 text-center space-y-4">
-          <div class="inline-flex items-center gap-4 bg-creamWarm px-8 py-4 doodle-box-sm font-display text-3xl sm:text-4xl font-bold">
-            <span class="px-3 py-1 rounded-xl bg-pastelPink border border-[#5C4433]">α</span>
-            <span>→</span>
-            <span class="px-3 py-1 rounded-xl bg-babyBlue border border-[#5C4433]">β</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto text-left text-sm sm:text-base">
-            <div class="bg-creamWarm p-4 rounded-2xl border border-[#5C4433]">
-              <span class="font-display font-bold text-cocoa block mb-1">Sisi Kiri (α):</span>
-              Gabungan variabel dan terminal, dengan <strong>satu syarat mutlak</strong>: wajib mengandung <strong>minimal satu variabel</strong> agar masih ada bagian yang bisa diproses.
-            </div>
-            <div class="bg-creamWarm p-4 rounded-2xl border border-[#5C4433]">
-              <span class="font-display font-bold text-cocoa block mb-1">Sisi Kanan (β):</span>
-              Gabungan variabel dan terminal dengan <strong>panjang bebas</strong> (boleh lebih panjang, sama panjang, lebih pendek, atau string kosong <code class="font-bold">ε</code>).
-            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Pilih Modul Pembelajaran</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Klik kartu di bawah untuk mempelajari setiap topik secara mendalam</p>
           </div>
         </div>
 
-        <!-- Interactive 1: Rule Validator Widget -->
-        <div class="space-y-4">
-          <h3 class="font-display text-xl font-bold text-cocoa">Uji Validitas Aturan Produksi (Klik Contoh di Bawah):</h3>
-          <div class="flex flex-wrap gap-2.5">
-            <button onclick="checkRule('aBc → ac', true, 'Valid! Sisi kiri (aBc) memiliki variabel B, dan sisi kanan (ac) boleh menyusut lebih pendek dari sisi kiri.')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-4 py-2 font-mono font-bold text-sm cursor-pointer">
-              aBc → ac
-            </button>
-            <button onclick="checkRule('AB → BA', true, 'Valid! Sisi kiri memuat variabel A dan B. Aturan seperti ini sering dipakai untuk menukar posisi simbol!')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-4 py-2 font-mono font-bold text-sm cursor-pointer">
-              AB → BA
-            </button>
-            <button onclick="checkRule('ab → a', false, 'Tidak Valid! Sisi kiri (ab) hanya berisi huruf kecil (terminal) semua. Tidak ada variabel yang bisa diturunkan lagi.')" class="doodle-btn bg-creamWarm hover:bg-pastelPink/75 px-4 py-2 font-mono font-bold text-sm cursor-pointer">
-              ab → a
-            </button>
-            <button onclick="checkRule('Xb → ε', true, 'Valid! Sisi kiri memiliki variabel X, dan sisi kanan menghapusnya menjadi string kosong (ε).')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-4 py-2 font-mono font-bold text-sm cursor-pointer">
-              Xb → ε
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Module 1: Context-Free Language -->
+          <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-pink p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-pastelPink border border-[#5C4433] font-display font-bold text-xs">MODUL 01 • TYPE 2</span>
+                <span class="text-2xl">📚</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa">Context-Free Language (CFL)</h3>
+              <p class="text-sm text-cocoa/90 leading-relaxed">
+                Pelajari tata bahasa bebas konteks (<code class="bg-creamBeige px-1.5 py-0.5 rounded font-bold">A → α</code>), relasinya di Klasifikasi Chomsky, alasan keterbatasan FSA, penyederhanaan CFG menuju <strong>Chomsky Normal Form (CNF)</strong>, serta simulasi stack <strong>Pushdown Automaton (PDA)</strong>.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('cfl')" class="w-full doodle-btn bg-pastelPink hover:bg-pastelPink/80 py-2.5 px-4 font-display font-bold text-sm text-cocoa cursor-pointer">
+              Buka Materi CFL →
             </button>
           </div>
 
-          <div id="rule-feedback" class="p-4 rounded-2xl border border-[#6E5646] bg-skyPolka flex items-center gap-3 text-sm sm:text-base font-medium">
-            <span class="px-2.5 py-1 rounded-full bg-creamWarm border border-[#6E5646] font-display font-bold text-xs shrink-0">Hasil Cek</span>
-            <span id="rule-feedback-text">Pilih salah satu aturan di atas untuk melihat apakah aturan tersebut sah di Unrestricted Grammar!</span>
+          <!-- Module 2: Unrestricted Grammar -->
+          <div class="doodle-box bg-creamWarm washi-tape-top p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-babyBlue border border-[#5C4433] font-display font-bold text-xs">MODUL 02 • TYPE 0</span>
+                <span class="text-2xl">🐇</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa">Unrestricted Grammar</h3>
+              <p class="text-sm text-cocoa/90 leading-relaxed">
+                Lengkapi pemahamanmu dengan menonton video penjelasan, mempelajari tata bahasa puncak di Hierarki Chomsky (<code class="bg-creamBeige px-1.5 py-0.5 rounded font-bold">α → β</code> tanpa batas panjang), uji validitas aturan produksi, dan simulasi pita <strong>Turing Machine</strong>.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('unrestricted')" class="w-full doodle-btn bg-babyBlue hover:bg-skySoft py-2.5 px-4 font-display font-bold text-sm text-cocoa cursor-pointer">
+              Buka Materi Type 0 →
+            </button>
+          </div>
+
+          <!-- Module 3: Pemanfaatan Teori Bahasa & Automata -->
+          <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-mint p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs">MODUL 03 • APLIKASI NYATA</span>
+                <span class="text-2xl">⚙️</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa">Pemanfaatan Teori Bahasa & Automata</h3>
+              <p class="text-sm text-cocoa/90 leading-relaxed">
+                Lihat bagaimana FSA, Regex, CFG, dan PDA bekerja di balik compiler, parser JSON/SQL, keamanan siber (mencegah ReDoS & SQL Injection), protokol jaringan TCP, hingga fitur IDE modern.
+              </p>
+            </div>
+            <button type="button" onclick="navigateTo('pemanfaatan')" class="w-full doodle-btn bg-mintSoft hover:bg-mintAccent py-2.5 px-4 font-display font-bold text-sm text-cocoa cursor-pointer">
+              Buka Pemanfaatan Nyata →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visual Chomsky Hierarchy Roadmap -->
+      <section class="doodle-box bg-creamWarm washi-tape-top washi-tape-purple p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-pastelPurple border border-[#5C4433] font-display font-bold text-xs">PETA KONSEP UTAMA</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa mt-2">Peta Klasifikasi Chomsky (Type 3 → Type 0)</h2>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-cocoa/80 max-w-md">
+            Setiap tingkatan yang lebih tinggi mencakup seluruh bahasa pada tingkatan di dalamnya, namun membutuhkan mesin memori yang lebih kuat.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="doodle-box-sm bg-mintSoft/85 p-4 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433] text-xs font-bold">Type 3 • Dasar</span>
+            <h3 class="font-display font-bold text-lg text-cocoa">Regular Language</h3>
+            <p class="text-xs text-cocoa/90">Mesin: <strong>Finite State Automaton (FSA)</strong>. Hanya menyimpan state saat ini (tanpa memori tambahan).</p>
+            <button type="button" onclick="navigateTo('pemanfaatan')" class="text-xs font-bold text-deepBlue underline cursor-pointer">Lihat pemanfaatannya →</button>
+          </div>
+          <div class="doodle-box-sm bg-pastelPink/80 p-4 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433] text-xs font-bold">Type 2 • Struktur</span>
+            <h3 class="font-display font-bold text-lg text-cocoa">Context-Free Language</h3>
+            <p class="text-xs text-cocoa/90">Mesin: <strong>Pushdown Automaton (PDA)</strong>. FSA + 1 memori <em>Stack</em> (LIFO) untuk struktur bersarang.</p>
+            <button type="button" onclick="navigateTo('cfl')" class="text-xs font-bold text-deepBlue underline cursor-pointer">Pelajari modul CFL →</button>
+          </div>
+          <div class="doodle-box-sm bg-pastelYellow p-4 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433] text-xs font-bold">Type 1 • Konteks</span>
+            <h3 class="font-display font-bold text-lg text-cocoa">Context-Sensitive</h3>
+            <p class="text-xs text-cocoa/90">Mesin: <strong>Linear-Bounded Automaton (LBA)</strong>. Memori pita terbatas sepanjang input (<code class="font-bold">|α| ≤ |β|</code>).</p>
+            <button type="button" onclick="navigateTo('unrestricted')" class="text-xs font-bold text-deepBlue underline cursor-pointer">Bandingkan di Type 0 →</button>
+          </div>
+          <div class="doodle-box-sm bg-babyBlue p-4 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433] text-xs font-bold">Type 0 • Puncak</span>
+            <h3 class="font-display font-bold text-lg text-cocoa">Unrestricted Grammar</h3>
+            <p class="text-xs text-cocoa/90">Mesin: <strong>Turing Machine (TM)</strong>. Pita memori tak terbatas & head dua arah (setara komputer penuh).</p>
+            <button type="button" onclick="navigateTo('unrestricted')" class="text-xs font-bold text-deepBlue underline cursor-pointer">Pelajari modul Type 0 →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 2: CONTEXT-FREE LANGUAGE (CFL)                                       -->
+    <!-- ========================================================================= -->
+    <div id="page-cfl" class="page-view space-y-14">
+      <!-- Page Banner -->
+      <section class="doodle-box bg-creamWarm washi-tape-top washi-tape-pink p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2 bg-pastelPink px-3.5 py-1 rounded-full border border-[#5C4433] font-display font-bold text-xs">
+            📚 MODUL 01 • CHOMSKY TYPE 2
+          </div>
+          <div class="flex items-center gap-2 bg-creamBeige px-3 py-1 rounded-full border border-[#5C4433] text-xs font-bold">
+            <span>🐱 Mochi: "Tambahkan 1 Stack ke FSA, lahirlah PDA!"</span>
+          </div>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-cocoa">Context-Free Language (CFL) & Pushdown Automaton</h1>
+        <p class="text-base sm:text-lg text-cocoa/95 leading-relaxed">
+          Pelajari apa itu <strong>Context-Free Language</strong>, posisinya dalam Klasifikasi Chomsky, mengapa bahasa reguler tidak cukup untuk menangani struktur bersarang, cara penyederhanaan aturan produksi menuju <strong>Chomsky Normal Form (CNF)</strong>, serta cara kerja mesin logikanya yaitu <strong>Pushdown Automaton (PDA)</strong>.
+        </p>
+      </section>
+
+      <!-- CFL Section 1: WHAT & RELASI DENGAN KLASIFIKASI CHOMSKY -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-pastelPink border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">01</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">What: Apa Itu Context-Free Language & Relasinya di Chomsky?</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Definisi Tata Bahasa Bebas Konteks (CFG) & Posisi Type 2</p>
           </div>
         </div>
 
-        <!-- Interactive 2: Step-by-Step Derivation Stepper -->
-        <div class="doodle-box-sm bg-creamBeige/65 p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-display text-xl font-bold text-cocoa">Simulasi Derivasi Bertahap (Cara Kerja Penanda Variabel)</h3>
-              <p class="text-xs sm:text-sm text-cocoa/85">Lihat bagaimana variabel bertindak sebagai penanda yang bergerak, menukar urutan, lalu menghilang.</p>
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-6">
+          <p class="text-base leading-relaxed text-cocoa">
+            <strong>Context-Free Language (CFL)</strong> adalah bahasa formal yang dapat dibangkitkan oleh sebuah <strong>Context-Free Grammar (CFG)</strong>. Disebut <em>"bebas konteks" (context-free)</em> karena setiap aturan produksinya berbentuk:
+          </p>
+
+          <div class="doodle-box-sm bg-creamBeige/70 p-5 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="bg-creamWarm px-7 py-4 rounded-2xl border border-[#5C4433] font-display text-3xl font-bold text-center shrink-0">
+              <span class="px-3 py-1 rounded-xl bg-pastelPink border border-[#5C4433]">A</span>
+              <span class="mx-2">→</span>
+              <span class="px-3 py-1 rounded-xl bg-babyBlue border border-[#5C4433]">α</span>
             </div>
-            <div class="flex gap-2">
-              <button onclick="prevDerivStep()" class="doodle-btn bg-creamWarm px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">← Sebelumnya</button>
-              <button onclick="nextDerivStep()" class="doodle-btn bg-babyBlue px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">Langkah Berikutnya →</button>
+            <div class="space-y-2 text-sm sm:text-base">
+              <p><strong>• Sisi Kiri (A):</strong> Wajib berupa <strong>satu simbol variabel tunggal</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433] font-bold">A ∈ V</code>). Artinya, variabel <code class="font-bold">A</code> dapat langsung diturunkan menjadi <code class="font-bold">α</code> kapan saja tanpa peduli simbol apa yang berada di sebelah kiri atau kanannya.</p>
+              <p><strong>• Sisi Kanan (α):</strong> Berupa rangkaian kombinasi variabel dan/atau terminal yang boleh kosong (<code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433] font-bold">α ∈ (V ∪ T)*</code>).</p>
             </div>
           </div>
 
-          <!-- Visual String Blocks -->
-          <div class="bg-creamWarm p-5 rounded-2xl border border-[#5C4433] flex flex-col items-center justify-center space-y-3">
-            <span id="deriv-step-badge" class="px-3 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">Langkah 1 dari 5</span>
-            <div id="deriv-blocks" class="flex flex-wrap items-center justify-center gap-2">
+          <!-- Relation to Chomsky Hierarchy -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="doodle-box-sm bg-mintSoft/80 p-4 space-y-1">
+              <span class="font-display font-bold text-xs px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433]">Di Atas Type 3 (Regular)</span>
+              <h3 class="font-display font-bold text-base text-cocoa pt-1">Superset Regular Language</h3>
+              <p class="text-cocoa/90">Setiap bahasa reguler pasti merupakan CFL, tetapi tidak semua CFL adalah bahasa reguler (contoh: <code class="font-bold">aⁿbⁿ</code>).</p>
+            </div>
+            <div class="doodle-box-sm bg-pastelPink/80 p-4 space-y-1">
+              <span class="font-display font-bold text-xs px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433]">Posisi Type 2 (CFL)</span>
+              <h3 class="font-display font-bold text-base text-cocoa pt-1">Tulang Punggung Parser</h3>
+              <p class="text-cocoa/90">Menempati tingkat kedua dari bawah pada Hierarki Chomsky, ideal untuk struktur rekursif dan bersarang.</p>
+            </div>
+            <div class="doodle-box-sm bg-babyBlue/80 p-4 space-y-1">
+              <span class="font-display font-bold text-xs px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433]">Di Bawah Type 1 & Type 0</span>
+              <h3 class="font-display font-bold text-base text-cocoa pt-1">Subset CSG & Unrestricted</h3>
+              <p class="text-cocoa/90">CFL belum mampu memeriksa konteks lintas cabang seperti <code class="font-bold">aⁿbⁿcⁿ</code> atau deklarasi variabel sebelum dipakai.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CFL Section 2: WHY (MENGAPA CFL DIBUTUHKAN?) -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-pastelYellow border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">02</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Why: Mengapa Kita Membutuhkan Context-Free Language?</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Keterbatasan Regular Language & Finite State Automaton</p>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3 text-sm sm:text-base">
+              <h3 class="font-display text-xl font-bold text-cocoa">Ketika Finite Automaton Menemui Jalan Buntu</h3>
+              <p class="text-cocoa/95 leading-relaxed">
+                Sebuah <strong>Finite State Automaton (FSA)</strong> hanya memiliki sejumlah state terbatas (<code class="font-bold">k</code> state) dan tidak memiliki memori tambahan. Berdasarkan <strong>Pumping Lemma</strong>, FSA tidak dapat menghitung jumlah kemunculan simbol yang tidak dibatasi batas atasnya.
+              </p>
+              <p class="text-cocoa/95 leading-relaxed">
+                Akibatnya, ekspresi reguler (<em>Regex</em>) murni <strong>tidak akan pernah bisa</strong> memvalidasi pasangan tanda kurung seimbang dengan kedalaman bebas seperti <code class="bg-creamBeige px-2 py-0.5 rounded border border-[#5C4433] font-mono font-bold">((((1 + 2))))</code>, tag HTML bersarang, maupun struktur objek JSON bertingkat!
+              </p>
+            </div>
+            <div class="lg:col-span-5 doodle-box-sm bg-creamBeige/75 p-5 space-y-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] font-display font-bold text-xs">Struktur Bersarang di Dunia Nyata</span>
+              <div class="space-y-2 font-mono text-xs sm:text-sm">
+                <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                  <span class="font-bold text-deepBlue">Kode:</span> <code>if &#123; while &#123; f(g(x)) &#125; &#125;</code>
+                </div>
+                <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                  <span class="font-bold text-deepBlue">JSON:</span> <code>&#123;"a": [1, &#123;"b": []&#125;]&#125;</code>
+                </div>
+                <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                  <span class="font-bold text-deepBlue">HTML:</span> <code>&lt;ul&gt;&lt;li&gt;&lt;b&gt;x&lt;/b&gt;&lt;/li&gt;&lt;/ul&gt;</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CFL Section 3: HOW (CARA KERJA CFG, PENYEDERHANAAN & CHOMSKY NORMAL FORM) -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">03</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">How: Cara Kerja CFG, Penyederhanaan & Chomsky Normal Form</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Pohon Penurunan (Parse Tree) & 3 Tahap Penyederhanaan Aturan Produksi</p>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-8">
+          <!-- Sub-part A: Parse Tree & Operator Precedence -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-babyBlue border border-[#5C4433] font-display font-bold text-xs">1. POHON PENURUNAN (PARSE TREE)</span>
+              <h3 class="font-display text-xl font-bold text-cocoa">Tata Bahasa Menentukan Makna & Prioritas Operasi</h3>
+              <p class="text-sm sm:text-base text-cocoa/95 leading-relaxed">
+                Dalam compiler, aturan CFG membentuk <strong>Parse Tree</strong>. Perhatikan tata bahasa ekspresi aritmetika berikut:
+              </p>
+              <div class="bg-creamBeige/80 p-3.5 rounded-2xl border border-[#5C4433] font-mono text-xs sm:text-sm space-y-1">
+                <div><strong>E</strong> → E + T | T</div>
+                <div><strong>T</strong> → T * F | F</div>
+                <div><strong>F</strong> → ( E ) | num</div>
+              </div>
+              <p class="text-sm text-cocoa/90">
+                Saat mem-parse <code class="font-bold">2 + 3 * 4</code>, operasi perkalian (<code class="font-bold">*</code>) berada lebih dalam di pohon sehingga dievaluasi lebih dulu: <code class="font-bold">2 + (3 × 4) = 14</code>, bukan 20!
+              </p>
+            </div>
+
+            <!-- Visual SVG Parse Tree for 2 + 3 * 4 -->
+            <div class="lg:col-span-6 bg-creamBeige/60 doodle-box-sm p-4 flex flex-col items-center">
+              <span class="text-xs font-bold text-cocoa/75 mb-2">Visual Parse Tree untuk "2 + 3 * 4"</span>
+              <svg class="w-full max-w-sm h-56" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Edges -->
+                <line x1="140" y1="26" x2="70" y2="72" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="140" y1="26" x2="140" y2="72" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="140" y1="26" x2="210" y2="72" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="70" y1="72" x2="70" y2="122" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="70" y1="122" x2="70" y2="172" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="210" y1="72" x2="155" y2="122" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="210" y1="72" x2="210" y2="122" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="210" y1="72" x2="265" y2="122" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="155" y1="122" x2="155" y2="172" stroke="#5C4433" stroke-width="1.8"/>
+                <line x1="265" y1="122" x2="265" y2="172" stroke="#5C4433" stroke-width="1.8"/>
+                <!-- Non-terminal Nodes (Pink) -->
+                <circle cx="140" cy="26" r="15" fill="#FBD5E2" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="140" y="31" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">E</text>
+                <circle cx="70" cy="72" r="15" fill="#FBD5E2" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="70" y="77" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">E</text>
+                <circle cx="210" cy="72" r="15" fill="#FBD5E2" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="210" y="77" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">T</text>
+                <circle cx="70" cy="122" r="15" fill="#FBD5E2" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="70" y="127" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">T</text>
+                <circle cx="155" cy="122" r="15" fill="#FBD5E2" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="155" y="127" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">T</text>
+                <circle cx="265" cy="122" r="15" fill="#FBD5E2" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="265" y="127" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">F</text>
+                <!-- Terminal Nodes (Baby Blue) -->
+                <rect x="126" y="58" width="28" height="28" rx="8" fill="#B9DDF5" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="140" y="77" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="14" fill="#5C4433">+</text>
+                <rect x="196" y="108" width="28" height="28" rx="8" fill="#B9DDF5" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="210" y="128" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="14" fill="#5C4433">*</text>
+                <rect x="56" y="158" width="28" height="28" rx="8" fill="#DCFCE7" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="70" y="177" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">2</text>
+                <rect x="141" y="158" width="28" height="28" rx="8" fill="#DCFCE7" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="155" y="177" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">3</text>
+                <rect x="251" y="158" width="28" height="28" rx="8" fill="#DCFCE7" stroke="#5C4433" stroke-width="1.6"/>
+                <text x="265" y="177" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="13" fill="#5C4433">4</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Sub-part B: Simplification of CFG & CNF (From S11_Property_CFL.pdf) -->
+          <div class="doodle-box-sm bg-creamBeige/65 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-pastelPurple border border-[#5C4433] font-display font-bold text-xs">2. PENYEDERHANAAN CFG & CHOMSKY NORMAL FORM (CNF)</span>
+                <h3 class="font-display text-xl font-bold text-cocoa mt-2">Urutan Penghapusan Produksi & Transformasi CNF</h3>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="prevCnfStep()" class="doodle-btn bg-creamWarm px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">← Sebelumnya</button>
+                <button type="button" onclick="nextCnfStep()" class="doodle-btn bg-pastelPink px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">Tahap Berikutnya →</button>
+              </div>
+            </div>
+
+            <p class="text-sm text-cocoa/90">
+              Tujuan penyederhanaan adalah membuang kerumitan pohon penurunan yang tidak perlu. Pada praktiknya, urutan penghapusan wajib dilakukan secara berurutan: <strong>(1) Hilangkan produksi ε → (2) Hilangkan produksi unit → (3) Hilangkan produksi useless</strong>, lalu ubah menjadi <strong>Chomsky Normal Form (CNF)</strong> dimana ruas kanan tepat berupa <strong>dua variabel (<code class="font-bold">A → BC</code>)</strong> atau <strong>satu terminal (<code class="font-bold">A → a</code>)</strong>.
+            </p>
+
+            <!-- Interactive Stepper Card for CFG Simplification -> CNF -->
+            <div id="cnf-stepper-box" class="bg-creamWarm p-5 rounded-2xl border border-[#5C4433] space-y-3">
               <!-- Rendered by JS -->
             </div>
-            <p id="deriv-desc" class="text-sm sm:text-base text-center font-medium text-cocoa max-w-2xl"></p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==================== SECTION 4: TURING MACHINE & SIMULATOR ==================== -->
-    <section id="turing" class="space-y-6 scroll-mt-24">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- CFL Section 4: MESIN LOGIKA PUSHDOWN AUTOMATON (PDA) -->
+      <section class="space-y-5">
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl bg-mintSoft border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-            04
-          </span>
+          <span class="w-11 h-11 rounded-2xl bg-mintSoft border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">04</span>
           <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Mesin Automata Pengenal: Turing Machine</h2>
-            <p class="text-sm font-semibold text-cocoa/80">Ekuivalensi dengan Recursively Enumerable & Simulasi Pita Baca-Tulis</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Mesin Logika: Pushdown Automaton (PDA)</h2>
+            <p class="text-sm font-semibold text-cocoa/80">What & How: FSA + Memori Stack (LIFO) & Simulasi Interaktif</p>
           </div>
         </div>
-        <div class="hidden sm:flex items-center gap-2 bg-babyBlue/80 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
-          <span class="text-base">🐾</span>
-          <span class="font-display font-bold text-xs text-cocoa">Head bergerak L ⇄ R!</span>
-        </div>
-      </div>
 
-      <div class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-8 space-y-6">
-        <p class="text-base sm:text-lg leading-relaxed text-cocoa">
-          Mesin logika (automata) yang mengenali bahasa dari Unrestricted Grammar adalah <strong>Turing Machine (Mesin Turing)</strong>. Keduanya saling ekuivalen: setiap bahasa yang dapat dibentuk oleh Unrestricted Grammar pasti dapat dikenali oleh Turing Machine, dan kelas bahasanya disebut <strong>Recursively Enumerable (RE)</strong>.
-        </p>
-
-        <!-- Interactive Turing Machine Tape Simulator -->
-        <div class="doodle-box-sm bg-creamBeige/60 p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-deepBlue">SIMULATOR PITA TURING MACHINE</span>
-              <h3 class="font-display text-xl font-bold text-cocoa">Uji Pengenalan String Input</h3>
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm sm:text-base">
+            <div class="doodle-box-sm bg-babyBlue/45 p-5 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433] font-display font-bold text-xs">WHAT IS PDA?</span>
+              <h3 class="font-display font-bold text-lg text-cocoa">Finite Automaton + 1 Stack Tak Terbatas</h3>
+              <p class="text-cocoa/95 leading-relaxed">
+                <strong>Pushdown Automaton (PDA)</strong> adalah mesin pengenal untuk Context-Free Language. PDA memiliki unit kontrol state seperti FSA, namun dilengkapi sebuah <strong>Stack (tumpukan memori LIFO — Last In, First Out)</strong> yang kapasitasnya tidak terbatas.
+              </p>
             </div>
-            <!-- Preset Input Selector -->
-            <div class="flex flex-wrap gap-2">
-              <button onclick="loadTapePreset('valid')" id="preset-valid-btn" class="doodle-btn bg-mintSoft px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                Input Valid ("aabb") → Accept
-              </button>
-              <button onclick="loadTapePreset('invalid')" id="preset-invalid-btn" class="doodle-btn bg-pastelPink px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
-                Input Tidak Valid ("aab") → Reject / Loop
-              </button>
+            <div class="doodle-box-sm bg-pastelPink/45 p-5 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#5C4433] font-display font-bold text-xs">HOW PDA WORKS?</span>
+              <h3 class="font-display font-bold text-lg text-cocoa">Operasi Push & Pop Saat Membaca Input</h3>
+              <p class="text-cocoa/95 leading-relaxed">
+                Saat membaca simbol pembuka (seperti <code class="font-bold">(</code>, <code class="font-bold">[</code>, <code class="font-bold">&#123;</code>, atau <code class="font-bold">a</code>), PDA melakukan <strong>PUSH</strong> ke puncak stack. Saat membaca simbol penutup, PDA melakukan <strong>POP</strong> dan mencocokkan pasangannya. Jika di akhir input stack kosong, string <strong>ACCEPT</strong>!
+              </p>
             </div>
           </div>
 
-          <!-- Status Bar -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs sm:text-sm">
-            <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
-              <span class="block text-cocoa/75 font-semibold">State Aktif</span>
-              <span id="tm-state" class="font-display font-bold text-base text-deepBlue">q0 (Mulai)</span>
+          <!-- Interactive PDA Stack Simulator -->
+          <div class="doodle-box-sm bg-creamBeige/65 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-deepBlue">SIMULATOR PUSHDOWN AUTOMATON (PDA)</span>
+                <h3 class="font-display text-xl font-bold text-cocoa">Uji Pencocokan Kurung & Pola aⁿbⁿ</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadPdaPreset('valid')" class="doodle-btn bg-mintSoft px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
+                  Valid: "{[()]}" → Accept
+                </button>
+                <button type="button" onclick="loadPdaPreset('invalid')" class="doodle-btn bg-pastelPink px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
+                  Tidak Valid: "(]" → Reject
+                </button>
+                <button type="button" onclick="loadPdaPreset('anbn')" class="doodle-btn bg-babyBlue px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
+                  Valid: "aaabbb" → Accept
+                </button>
+              </div>
             </div>
-            <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
-              <span class="block text-cocoa/75 font-semibold">Posisi Head</span>
-              <span id="tm-head-pos" class="font-display font-bold text-base text-cocoa">Sel #0</span>
-            </div>
-            <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
-              <span class="block text-cocoa/75 font-semibold">Aksi Terakhir</span>
-              <span id="tm-action" class="font-display font-bold text-base text-cocoa">Siap memindai</span>
-            </div>
-            <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
-              <span class="block text-cocoa/75 font-semibold">Status Mesin</span>
-              <span id="tm-status" class="font-display font-bold text-base text-cocoa">BERJALAN</span>
-            </div>
-          </div>
 
-          <!-- Visual Infinite Tape -->
-          <div class="py-4 px-2 bg-creamWarm rounded-2xl border border-dashed border-[#5C4433]/40 overflow-x-auto">
-            <div id="tm-tape-container" class="flex items-center justify-center gap-2 min-w-max px-4">
-              <!-- Cells rendered by JS -->
-            </div>
-          </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <!-- Input Tape Stream -->
+              <div class="md:col-span-7 bg-creamWarm p-4 rounded-2xl border border-[#5C4433] space-y-3">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span>Pita Input yang Dibaca:</span>
+                  <span id="pda-status-badge" class="px-2.5 py-0.5 rounded-full bg-babyBlue border border-[#5C4433]">BERJALAN</span>
+                </div>
+                <div id="pda-input-cells" class="flex flex-wrap items-center gap-2">
+                  <!-- Rendered by JS -->
+                </div>
+                <p id="pda-desc" class="text-sm font-medium text-cocoa/95 pt-1"></p>
+              </div>
 
-          <!-- Simulator Controls & Explanation -->
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <p id="tm-explanation" class="text-sm font-medium text-cocoa/95 flex-1 min-w-[240px]">
-              Tekan <strong>Langkah Berikutnya</strong> atau <strong>Jalankan Otomatis</strong> untuk melihat bagaimana kepala baca-tulis (Read/Write Head) membaca simbol, menulis ulang sel, dan bergeser ke kiri atau kanan.
-            </p>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="stepTM()" class="doodle-btn bg-babyBlue px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+              <!-- Visual LIFO Stack Container -->
+              <div class="md:col-span-5 bg-creamWarm p-4 rounded-2xl border border-[#5C4433] flex flex-col items-center">
+                <span class="text-xs font-bold text-cocoa/80 mb-2">Memori Stack PDA (Top = Puncak)</span>
+                <div id="pda-stack-view" class="w-36 min-h-[140px] border-x-2 border-b-2 border-[#5C4433] rounded-b-xl bg-skyPolka/50 p-2 flex flex-col-reverse items-center gap-1.5">
+                  <!-- Stack items rendered by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="stepPDA()" class="doodle-btn bg-babyBlue px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer">
                 Langkah Berikutnya ⏭
               </button>
-              <button onclick="toggleAutoTM()" id="tm-auto-btn" class="doodle-btn bg-pastelPink px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer">
-                ▶ Jalankan Otomatis
-              </button>
-              <button onclick="resetTM()" class="doodle-btn bg-white px-3.5 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+              <button type="button" onclick="resetPDA()" class="doodle-btn bg-white px-3.5 py-2 text-xs sm:text-sm font-bold cursor-pointer">
                 ↺ Reset
               </button>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Accept vs Infinite Loop Note -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
-          <div class="bg-creamWarm doodle-box-sm p-4 border-l-[6px] border-l-mintAccent">
-            <h4 class="font-display font-bold text-cocoa">✔ Jika String Valid (Anggota Bahasa RE)</h4>
-            <p class="text-cocoa/90 mt-1">
-              Turing Machine akan memproses simbol di atas pita hingga mencapai state <strong>Accept</strong> dan berhenti (<em>halt</em>).
-            </p>
-          </div>
-          <div class="bg-creamWarm doodle-box-sm p-4 border-l-[6px] border-l-blushPink">
-            <h4 class="font-display font-bold text-cocoa">⚠ Jika String Tidak Valid</h4>
-            <p class="text-cocoa/90 mt-1">
-              Karena bahasa RE tidak selalu <em>decidable</em>, mesin dapat berhenti pada status <strong>Reject</strong> atau terus berjalan dalam <strong>Infinite Loop</strong> tanpa berhenti.
-            </p>
+      <!-- CFL Section 5: EXAMPLES & MINI QUIZ -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-pastelPurple border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">05</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Examples: Contoh Bahasa Bebas Konteks & Latihan</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Contoh Klasik CFL & Uji Pemahaman Singkat</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== SECTION 5: RINGKASAN & KUIS CEPAT ==================== -->
-    <section id="kuis" class="space-y-6 scroll-mt-24">
-      <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
-          05
-        </span>
-        <div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Ringkasan & Uji Pemahaman</h2>
-          <p class="text-sm font-semibold text-cocoa/80">Rangkuman Inti Materi & Latihan Singkat Bersama Bilu</p>
-        </div>
-      </div>
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div class="doodle-box-sm bg-creamBeige/70 p-4 space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">Contoh 1</span>
+              <h3 class="font-display font-bold text-base text-cocoa">L = &#123; aⁿbⁿ | n ≥ 0 &#125;</h3>
+              <code class="block bg-white px-2 py-1 rounded border border-[#5C4433] text-xs font-bold">S → aSb | ε</code>
+              <p class="text-xs text-cocoa/90">Jumlah huruf <code class="font-bold">a</code> dan <code class="font-bold">b</code> selalu sama banyak secara berpasangan.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamBeige/70 p-4 space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-babyBlue border border-[#5C4433] text-xs font-bold">Contoh 2</span>
+              <h3 class="font-display font-bold text-base text-cocoa">Palindrom Simetris</h3>
+              <code class="block bg-white px-2 py-1 rounded border border-[#5C4433] text-xs font-bold">S → aSa | bSb | ε</code>
+              <p class="text-xs text-cocoa/90">String yang dibaca sama dari depan maupun dari belakang (misal: <code class="font-bold">abba</code>, <code class="font-bold">baab</code>).</p>
+            </div>
+            <div class="doodle-box-sm bg-creamBeige/70 p-4 space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-mintSoft border border-[#5C4433] text-xs font-bold">Contoh 3</span>
+              <h3 class="font-display font-bold text-base text-cocoa">Kurung Seimbang</h3>
+              <code class="block bg-white px-2 py-1 rounded border border-[#5C4433] text-xs font-bold">S → (S) | SS | ε</code>
+              <p class="text-xs text-cocoa/90">Menghasilkan susunan tanda kurung sah seperti <code class="font-bold">(()())</code>.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamBeige/70 p-4 space-y-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-pastelYellow border border-[#5C4433] text-xs font-bold">Contoh 4</span>
+              <h3 class="font-display font-bold text-base text-cocoa">Format JSON & XML</h3>
+              <code class="block bg-white px-2 py-1 rounded border border-[#5C4433] text-xs font-bold">val → obj | arr | str</code>
+              <p class="text-xs text-cocoa/90">Objek dan array saling memanggil secara rekursif hingga kedalaman tak terbatas.</p>
+            </div>
+          </div>
 
-      <!-- 4 Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
-          <span class="px-2.5 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">1. Definisi</span>
-          <h3 class="font-display font-bold text-base text-cocoa">Tata Bahasa Tipe 0</h3>
-          <p class="text-xs sm:text-sm text-cocoa/90">Tanpa batasan panjang derivasi; menghasilkan kelas bahasa <em>Recursively Enumerable</em>.</p>
+          <!-- Mini Quiz for CFL -->
+          <div class="doodle-box-sm bg-creamBeige/55 p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-display text-lg font-bold text-cocoa">Kuis Cepat Context-Free Language ✨</h3>
+              <span id="cfl-quiz-score" class="px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs">Skor: 0 / 2</span>
+            </div>
+            <div id="cfl-quiz-container" class="space-y-4"></div>
+          </div>
         </div>
-        <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
-          <span class="px-2.5 py-0.5 rounded-full bg-babyBlue border border-[#5C4433] text-xs font-bold">2. Hierarki</span>
-          <h3 class="font-display font-bold text-base text-cocoa">Puncak Chomsky</h3>
-          <p class="text-xs sm:text-sm text-cocoa/90">Menghilangkan syarat tidak menyusut (<code class="font-bold">|α| ≤ |β|</code>) yang mengikat Tipe 1, 2, dan 3.</p>
-        </div>
-        <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
-          <span class="px-2.5 py-0.5 rounded-full bg-pastelPink/75 border border-[#5C4433] text-xs font-bold">3. Produksi</span>
-          <h3 class="font-display font-bold text-base text-cocoa">Aturan α → β</h3>
-          <p class="text-xs sm:text-sm text-cocoa/90">Sisi kiri α wajib memuat minimal satu variabel; sisi kanan β bebas panjangnya.</p>
-        </div>
-        <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
-          <span class="px-2.5 py-0.5 rounded-full bg-mintSoft border border-[#5C4433] text-xs font-bold">4. Automata</span>
-          <h3 class="font-display font-bold text-base text-cocoa">Turing Machine</h3>
-          <p class="text-xs sm:text-sm text-cocoa/90">Dikenali melalui pita baca-tulis tak terbatas dan head yang bergerak dua arah.</p>
-        </div>
-      </div>
+      </section>
+    </div>
 
-      <!-- Quick Interactive Mini Quiz -->
-      <div class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-8 space-y-5">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="font-display text-xl font-bold text-cocoa">Kuis Singkat (3 Pertanyaan) ✨</h3>
-          <span id="quiz-score" class="px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-sm">Skor: 0 / 3</span>
+    <!-- ========================================================================= -->
+    <!-- PAGE 3: UNRESTRICTED GRAMMAR (EXISTING COMPLETE MODULE)                   -->
+    <!-- ========================================================================= -->
+    <div id="page-unrestricted" class="page-view space-y-14">
+      <!-- ==================== SECTION 00: VIDEO PENJELASAN ==================== -->
+      <section id="video-penjelasan" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-pastelPink border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
+              00
+            </span>
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Video Penjelasan Unrestricted Grammar</h2>
+              <p class="text-sm font-semibold text-cocoa/80">Tonton Video Animasi Penjelasan Sebelum Masuk ke Materi Interaktif</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 bg-babyBlue/85 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
+            <span class="text-base">🐰</span>
+            <span class="font-display font-bold text-xs text-cocoa">Video Google Drive • Animasi Lengkap</span>
+          </div>
         </div>
 
-        <div id="quiz-container" class="space-y-5">
-          <!-- Rendered by JS -->
+        <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-mint p-6 sm:p-8 space-y-6">
+          <div class="bg-creamBeige/75 doodle-box-sm p-4 flex items-start sm:items-center gap-3">
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-pastelPink border border-[#5C4433] font-display font-bold text-xs">
+              🐰 Bilu
+            </span>
+            <p class="text-sm sm:text-base font-medium text-cocoa">
+              "Tonton dulu penjelasan lengkap dari <strong>Belia Atalie Muthmainnah</strong> sebelum masuk ke simulasi materi di bawah!"
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="relative rounded-3xl overflow-hidden border border-[#A89588] bg-skyPolka shadow-[0_4px_14px_rgba(163,191,209,0.28)] aspect-video">
+              <iframe
+                id="intro-lesson-video"
+                src="https://drive.google.com/file/d/1kXcVerM9qNmOXfbEwy1w9350ODf8IvKW/preview"
+                class="w-full h-full border-0 block"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                title="Video Penjelasan Unrestricted Grammar (Tata Bahasa Tipe 0)"
+              ></iframe>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-cocoa/80">
+              Pemutar bermasalah? <a href="https://drive.google.com/file/d/1kXcVerM9qNmOXfbEwy1w9350ODf8IvKW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="font-bold text-deepBlue underline decoration-1 hover:text-cocoa transition">Buka video di Google Drive.</a>
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ==================== SECTION 1: PENGERTIAN UNRESTRICTED GRAMMAR ==================== -->
+      <section id="pengertian" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
+              01
+            </span>
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Apa Itu Unrestricted Grammar?</h2>
+              <p class="text-sm font-semibold text-cocoa/80">Konsep Dasar & Mengapa Disebut "Tanpa Pembatasan"</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 bg-mintSoft px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
+            <span class="text-base">🐥</span>
+            <span class="font-display font-bold text-xs text-cocoa">Pip: "Variabel & Terminal!"</span>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-pink p-6 sm:p-8 space-y-6">
+          <p class="text-base sm:text-lg leading-relaxed text-cocoa">
+            Dalam ilmu komputer, sebuah <strong>tata bahasa formal (formal grammar)</strong> adalah sekumpulan aturan untuk menyusun rangkaian karakter atau kata—yang disebut <strong>string</strong>. <strong>Unrestricted Grammar</strong> (atau <strong>Tata Bahasa Tipe 0</strong>) adalah sistem aturan pembentukan bahasa yang paling bebas dan paling kuat karena <strong>tidak memiliki batasan panjang</strong> selama proses penurunan string berlangsung.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="doodle-box-sm bg-pastelPink/45 p-5 flex items-start gap-4">
+              <div class="w-14 h-14 shrink-0 rounded-2xl bg-pastelPink border border-[#6E5646] flex items-center justify-center font-display font-bold text-2xl text-cocoa">
+                S, A
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-cocoa">1. Simbol Variabel (Non-Terminal)</h3>
+                <p class="text-sm sm:text-base text-cocoa/95 mt-1 leading-relaxed">
+                  Simbol sementara yang sifatnya masih "hidup" dan dapat terus diubah atau diturunkan menjadi simbol lain. Umumnya ditulis menggunakan <strong>huruf kapital</strong> seperti <code class="bg-white px-1.5 py-0.5 rounded border border-[#6E5646] font-bold">S, A, B</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="doodle-box-sm bg-babyBlue/50 p-5 flex items-start gap-4">
+              <div class="w-14 h-14 shrink-0 rounded-2xl bg-babyBlue border border-[#6E5646] flex items-center justify-center font-display font-bold text-2xl text-cocoa">
+                a, b
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-cocoa">2. Simbol Terminal</h3>
+                <p class="text-sm sm:text-base text-cocoa/95 mt-1 leading-relaxed">
+                  Simbol akhir pembentuk kata yang sudah paten dan tidak bisa diturunkan lagi. Umumnya ditulis menggunakan <strong>huruf kecil</strong> atau angka seperti <code class="bg-white px-1.5 py-0.5 rounded border border-[#6E5646] font-bold">a, b, c</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doodle-box-sm bg-creamBeige/70 p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="space-y-2 md:w-2/3">
+                <span class="inline-block px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs text-cocoa">
+                  ★ KENAPA DISEBUT "UNRESTRICTED"?
+                </span>
+                <h3 class="font-display text-xl font-bold text-cocoa">Bebas Memanjang, Tetap, Maupun Menyusut!</h3>
+                <p class="text-sm sm:text-base text-cocoa/95 leading-relaxed">
+                  Selama proses pembentukan string, rangkaian simbol boleh <strong>bertambah panjang</strong>, <strong>tetap sama panjangnya</strong>, atau justru <strong>menyusut lebih pendek</strong> (bahkan menghapus simbol tertentu). Kebebasan penuh ini membuat Unrestricted Grammar menghasilkan kelas bahasa <strong>Recursively Enumerable (RE)</strong> yang daya kerjanya setara dengan eksekusi program komputer secara penuh.
+                </p>
+              </div>
+
+              <div class="md:w-1/3 w-full bg-creamWarm doodle-box-sm p-4 flex flex-col items-center text-center">
+                <div class="flex items-center gap-1.5 font-display font-bold text-sm">
+                  <span class="px-2.5 py-1 bg-pastelPink/85 border border-[#5C4433] rounded-lg">a B c d</span>
+                  <span>→</span>
+                  <span class="px-2.5 py-1 bg-mintSoft border border-[#5C4433] rounded-lg">a c</span>
+                </div>
+                <span class="text-xs font-bold text-cocoa/80 mt-2">Panjang string boleh menyusut (4 → 2 simbol)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: PERBEDAAN DI KLASIFIKASI CHOMSKY ==================== -->
+      <section id="chomsky" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
+              02
+            </span>
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Perbedaan dengan 3 Grammar Lain (Klasifikasi Chomsky)</h2>
+              <p class="text-sm font-semibold text-cocoa/80">Klik setiap tingkatan menara untuk melihat perbandingan aturan dan batasannya</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 bg-pastelPink/80 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
+            <span class="text-base">🐱</span>
+            <span class="font-display font-bold text-xs text-cocoa">Mochi: "Type 0 di puncak!"</span>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-8 space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-cocoa/80 mb-2">Klik Tingkat Tata Bahasa (Puncak = Paling Bebas):</p>
+
+              <button type="button" onclick="selectChomsky(0)" id="tier-btn-0" class="w-full text-left p-4 doodle-box-sm bg-babyBlue border border-[#5C4433] flex items-center justify-between cursor-pointer transition">
+                <div>
+                  <span class="text-xs font-bold bg-white px-2 py-0.5 rounded-full border border-[#5C4433]">TYPE 0 — PUNCAK</span>
+                  <h3 class="font-display font-bold text-lg text-cocoa mt-1">Unrestricted Grammar</h3>
+                </div>
+                <span class="font-display font-bold text-sm bg-white px-3 py-1 rounded-xl border border-[#5C4433]">Turing Machine</span>
+              </button>
+
+              <button type="button" onclick="selectChomsky(1)" id="tier-btn-1" class="w-full text-left p-4 doodle-box-sm bg-pastelPink/80 hover:bg-pastelPink flex items-center justify-between cursor-pointer transition">
+                <div>
+                  <span class="text-xs font-bold bg-white px-2 py-0.5 rounded-full border border-[#6E5646]">TYPE 1</span>
+                  <h3 class="font-display font-bold text-lg text-cocoa mt-1">Context-Sensitive Grammar</h3>
+                </div>
+                <span class="font-display font-bold text-sm bg-white px-3 py-1 rounded-xl border border-[#6E5646]">LBA</span>
+              </button>
+
+              <button type="button" onclick="selectChomsky(2)" id="tier-btn-2" class="w-full text-left p-4 doodle-box-sm bg-creamWarm hover:bg-white flex items-center justify-between cursor-pointer transition">
+                <div>
+                  <span class="text-xs font-bold bg-babyBlue/75 px-2 py-0.5 rounded-full border border-[#6E5646]">TYPE 2</span>
+                  <h3 class="font-display font-bold text-lg text-cocoa mt-1">Context-Free Grammar</h3>
+                </div>
+                <span class="font-display font-bold text-sm bg-babyBlue/65 px-3 py-1 rounded-xl border border-[#6E5646]">Pushdown Automaton</span>
+              </button>
+
+              <button type="button" onclick="selectChomsky(3)" id="tier-btn-3" class="w-full text-left p-4 doodle-box-sm bg-mintSoft hover:bg-mintAccent/70 flex items-center justify-between cursor-pointer transition">
+                <div>
+                  <span class="text-xs font-bold bg-white px-2 py-0.5 rounded-full border border-[#6E5646]">TYPE 3 — DASAR</span>
+                  <h3 class="font-display font-bold text-lg text-cocoa mt-1">Regular Grammar</h3>
+                </div>
+                <span class="font-display font-bold text-sm bg-white px-3 py-1 rounded-xl border border-[#6E5646]">Finite Automaton</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div id="chomsky-detail-card" class="doodle-box bg-cream p-6 space-y-4">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto doodle-box-sm bg-creamWarm">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-babyBlue border-b border-[#5C4433] font-display text-cocoa">
+                  <th class="p-3.5">Tipe</th>
+                  <th class="p-3.5">Nama Tata Bahasa</th>
+                  <th class="p-3.5">Bentuk & Batasan Aturan</th>
+                  <th class="p-3.5">Mesin Pengenal</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#5C4433]/20 font-medium">
+                <tr class="bg-skyPolka/55 font-bold">
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-babyBlue border border-[#5C4433] text-xs">Type 0</span></td>
+                  <td class="p-3.5">Unrestricted Grammar</td>
+                  <td class="p-3.5"><code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">α → β</code> (Tanpa batasan panjang; α memuat ≥ 1 variabel)</td>
+                  <td class="p-3.5">Turing Machine (TM)</td>
+                </tr>
+                <tr class="bg-creamWarm">
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">Type 1</span></td>
+                  <td class="p-3.5">Context-Sensitive</td>
+                  <td class="p-3.5"><code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">αAβ → αγβ</code> (Tidak boleh menyusut: <code class="font-bold">|α| ≤ |β|</code>)</td>
+                  <td class="p-3.5">Linear-Bounded Automaton (LBA)</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-skySoft border border-[#5C4433] text-xs font-bold">Type 2</span></td>
+                  <td class="p-3.5">Context-Free</td>
+                  <td class="p-3.5"><code class="bg-creamWarm px-1.5 py-0.5 rounded border border-[#5C4433]">A → α</code> (Sisi kiri wajib 1 variabel tunggal)</td>
+                  <td class="p-3.5">Pushdown Automaton (PDA)</td>
+                </tr>
+                <tr class="bg-creamWarm">
+                  <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-mintSoft border border-[#5C4433] text-xs font-bold">Type 3</span></td>
+                  <td class="p-3.5">Regular Grammar</td>
+                  <td class="p-3.5"><code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">A → aB</code> atau <code class="bg-white px-1.5 py-0.5 rounded border border-[#5C4433]">A → a</code> (Paling ketat)</td>
+                  <td class="p-3.5">Finite Automaton (DFA / NFA)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: CARA KERJA ATURAN PRODUKSI ==================== -->
+      <section id="produksi" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-pastelPink border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
+              03
+            </span>
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Bagaimana Aturan Produksi Bekerja?</h2>
+              <p class="text-sm font-semibold text-cocoa/80">Mekanisme Pencocokan Pola α → β & Simulasi Pergeseran Penanda</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 bg-babyBlue/80 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
+            <span class="text-base">🐰</span>
+            <span class="font-display font-bold text-xs text-cocoa">Bilu: "Cek α wajib punya variabel!"</span>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm washi-tape-top washi-tape-pink p-6 sm:p-8 space-y-8">
+          <div class="doodle-box-sm bg-creamBeige/65 p-6 text-center space-y-4">
+            <div class="inline-flex items-center gap-4 bg-creamWarm px-8 py-4 doodle-box-sm font-display text-3xl sm:text-4xl font-bold">
+              <span class="px-3 py-1 rounded-xl bg-pastelPink border border-[#5C4433]">α</span>
+              <span>→</span>
+              <span class="px-3 py-1 rounded-xl bg-babyBlue border border-[#5C4433]">β</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto text-left text-sm sm:text-base">
+              <div class="bg-creamWarm p-4 rounded-2xl border border-[#5C4433]">
+                <span class="font-display font-bold text-cocoa block mb-1">Sisi Kiri (α):</span>
+                Gabungan variabel dan terminal, dengan <strong>satu syarat mutlak</strong>: wajib mengandung <strong>minimal satu variabel</strong> agar masih ada bagian yang bisa diproses.
+              </div>
+              <div class="bg-creamWarm p-4 rounded-2xl border border-[#5C4433]">
+                <span class="font-display font-bold text-cocoa block mb-1">Sisi Kanan (β):</span>
+                Gabungan variabel dan terminal dengan <strong>panjang bebas</strong> (boleh lebih panjang, sama panjang, lebih pendek, atau string kosong <code class="font-bold">ε</code>).
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="font-display text-xl font-bold text-cocoa">Uji Validitas Aturan Produksi (Klik Contoh di Bawah):</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="checkRule('aBc → ac', true, 'Valid! Sisi kiri (aBc) memiliki variabel B, dan sisi kanan (ac) boleh menyusut lebih pendek dari sisi kiri.')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-4 py-2 font-mono font-bold text-sm cursor-pointer">
+                aBc → ac
+              </button>
+              <button type="button" onclick="checkRule('AB → BA', true, 'Valid! Sisi kiri memuat variabel A dan B. Aturan seperti ini sering dipakai untuk menukar posisi simbol!')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-4 py-2 font-mono font-bold text-sm cursor-pointer">
+                AB → BA
+              </button>
+              <button type="button" onclick="checkRule('ab → a', false, 'Tidak Valid! Sisi kiri (ab) hanya berisi huruf kecil (terminal) semua. Tidak ada variabel yang bisa diturunkan lagi.')" class="doodle-btn bg-creamWarm hover:bg-pastelPink/75 px-4 py-2 font-mono font-bold text-sm cursor-pointer">
+                ab → a
+              </button>
+              <button type="button" onclick="checkRule('Xb → ε', true, 'Valid! Sisi kiri memiliki variabel X, dan sisi kanan menghapusnya menjadi string kosong (ε).')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-4 py-2 font-mono font-bold text-sm cursor-pointer">
+                Xb → ε
+              </button>
+            </div>
+
+            <div id="rule-feedback" class="p-4 rounded-2xl border border-[#6E5646] bg-skyPolka flex items-center gap-3 text-sm sm:text-base font-medium">
+              <span class="px-2.5 py-1 rounded-full bg-creamWarm border border-[#6E5646] font-display font-bold text-xs shrink-0">Hasil Cek</span>
+              <span id="rule-feedback-text">Pilih salah satu aturan di atas untuk melihat apakah aturan tersebut sah di Unrestricted Grammar!</span>
+            </div>
+          </div>
+
+          <div class="doodle-box-sm bg-creamBeige/65 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xl font-bold text-cocoa">Simulasi Derivasi Bertahap (Cara Kerja Penanda Variabel)</h3>
+                <p class="text-xs sm:text-sm text-cocoa/85">Lihat bagaimana variabel bertindak sebagai penanda yang bergerak, menukar urutan, lalu menghilang.</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="prevDerivStep()" class="doodle-btn bg-creamWarm px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">← Sebelumnya</button>
+                <button type="button" onclick="nextDerivStep()" class="doodle-btn bg-babyBlue px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">Langkah Berikutnya →</button>
+              </div>
+            </div>
+
+            <div class="bg-creamWarm p-5 rounded-2xl border border-[#5C4433] flex flex-col items-center justify-center space-y-3">
+              <span id="deriv-step-badge" class="px-3 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">Langkah 1 dari 5</span>
+              <div id="deriv-blocks" class="flex flex-wrap items-center justify-center gap-2"></div>
+              <p id="deriv-desc" class="text-sm sm:text-base text-center font-medium text-cocoa max-w-2xl"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: TURING MACHINE & SIMULATOR ==================== -->
+      <section id="turing" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-mintSoft border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
+              04
+            </span>
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Mesin Automata Pengenal: Turing Machine</h2>
+              <p class="text-sm font-semibold text-cocoa/80">Ekuivalensi dengan Recursively Enumerable & Simulasi Pita Baca-Tulis</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 bg-babyBlue/80 px-3.5 py-1.5 rounded-full border border-[#5C4433] shadow-[0_2px_6px_rgba(163,191,209,0.2)]">
+            <span class="text-base">🐾</span>
+            <span class="font-display font-bold text-xs text-cocoa">Head bergerak L ⇄ R!</span>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-8 space-y-6">
+          <p class="text-base sm:text-lg leading-relaxed text-cocoa">
+            Mesin logika (automata) yang mengenali bahasa dari Unrestricted Grammar adalah <strong>Turing Machine (Mesin Turing)</strong>. Keduanya saling ekuivalen: setiap bahasa yang dapat dibentuk oleh Unrestricted Grammar pasti dapat dikenali oleh Turing Machine, dan kelas bahasanya disebut <strong>Recursively Enumerable (RE)</strong>.
+          </p>
+
+          <div class="doodle-box-sm bg-creamBeige/60 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-deepBlue">SIMULATOR PITA TURING MACHINE</span>
+                <h3 class="font-display text-xl font-bold text-cocoa">Uji Pengenalan String Input</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadTapePreset('valid')" id="preset-valid-btn" class="doodle-btn bg-mintSoft px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
+                  Input Valid ("aabb") → Accept
+                </button>
+                <button type="button" onclick="loadTapePreset('invalid')" id="preset-invalid-btn" class="doodle-btn bg-pastelPink px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer">
+                  Input Tidak Valid ("aab") → Reject / Loop
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs sm:text-sm">
+              <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                <span class="block text-cocoa/75 font-semibold">State Aktif</span>
+                <span id="tm-state" class="font-display font-bold text-base text-deepBlue">q0 (Mulai)</span>
+              </div>
+              <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                <span class="block text-cocoa/75 font-semibold">Posisi Head</span>
+                <span id="tm-head-pos" class="font-display font-bold text-base text-cocoa">Sel #0</span>
+              </div>
+              <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                <span class="block text-cocoa/75 font-semibold">Aksi Terakhir</span>
+                <span id="tm-action" class="font-display font-bold text-base text-cocoa">Siap memindai</span>
+              </div>
+              <div class="bg-creamWarm p-2.5 rounded-xl border border-[#5C4433]">
+                <span class="block text-cocoa/75 font-semibold">Status Mesin</span>
+                <span id="tm-status" class="font-display font-bold text-base text-cocoa">BERJALAN</span>
+              </div>
+            </div>
+
+            <div class="py-4 px-2 bg-creamWarm rounded-2xl border border-dashed border-[#5C4433]/40 overflow-x-auto">
+              <div id="tm-tape-container" class="flex items-center justify-center gap-2 min-w-max px-4"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <p id="tm-explanation" class="text-sm font-medium text-cocoa/95 flex-1 min-w-[240px]">
+                Tekan <strong>Langkah Berikutnya</strong> atau <strong>Jalankan Otomatis</strong> untuk melihat bagaimana kepala baca-tulis (Read/Write Head) membaca simbol, menulis ulang sel, dan bergeser ke kiri atau kanan.
+              </p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="stepTM()" class="doodle-btn bg-babyBlue px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                  Langkah Berikutnya ⏭
+                </button>
+                <button type="button" onclick="toggleAutoTM()" id="tm-auto-btn" class="doodle-btn bg-pastelPink px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                  ▶ Jalankan Otomatis
+                </button>
+                <button type="button" onclick="resetTM()" class="doodle-btn bg-white px-3.5 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                  ↺ Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+            <div class="bg-creamWarm doodle-box-sm p-4 border-l-[6px] border-l-mintAccent">
+              <h4 class="font-display font-bold text-cocoa">✔ Jika String Valid (Anggota Bahasa RE)</h4>
+              <p class="text-cocoa/90 mt-1">
+                Turing Machine akan memproses simbol di atas pita hingga mencapai state <strong>Accept</strong> dan berhenti (<em>halt</em>).
+              </p>
+            </div>
+            <div class="bg-creamWarm doodle-box-sm p-4 border-l-[6px] border-l-blushPink">
+              <h4 class="font-display font-bold text-cocoa">⚠ Jika String Tidak Valid</h4>
+              <p class="text-cocoa/90 mt-1">
+                Karena bahasa RE tidak selalu <em>decidable</em>, mesin dapat berhenti pada status <strong>Reject</strong> atau terus berjalan dalam <strong>Infinite Loop</strong> tanpa berhenti.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: RINGKASAN & KUIS CEPAT ==================== -->
+      <section id="kuis" class="space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">
+            05
+          </span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Ringkasan & Uji Pemahaman</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Rangkuman Inti Materi & Latihan Singkat Bersama Bilu</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">1. Definisi</span>
+            <h3 class="font-display font-bold text-base text-cocoa">Tata Bahasa Tipe 0</h3>
+            <p class="text-xs sm:text-sm text-cocoa/90">Tanpa batasan panjang derivasi; menghasilkan kelas bahasa <em>Recursively Enumerable</em>.</p>
+          </div>
+          <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-babyBlue border border-[#5C4433] text-xs font-bold">2. Hierarki</span>
+            <h3 class="font-display font-bold text-base text-cocoa">Puncak Chomsky</h3>
+            <p class="text-xs sm:text-sm text-cocoa/90">Menghilangkan syarat tidak menyusut (<code class="font-bold">|α| ≤ |β|</code>) yang mengikat Tipe 1, 2, dan 3.</p>
+          </div>
+          <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-pastelPink/75 border border-[#5C4433] text-xs font-bold">3. Produksi</span>
+            <h3 class="font-display font-bold text-base text-cocoa">Aturan α → β</h3>
+            <p class="text-xs sm:text-sm text-cocoa/90">Sisi kiri α wajib memuat minimal satu variabel; sisi kanan β bebas panjangnya.</p>
+          </div>
+          <div class="doodle-box-sm bg-creamWarm p-4 space-y-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-mintSoft border border-[#5C4433] text-xs font-bold">4. Automata</span>
+            <h3 class="font-display font-bold text-base text-cocoa">Turing Machine</h3>
+            <p class="text-xs sm:text-sm text-cocoa/90">Dikenali melalui pita baca-tulis tak terbatas dan head yang bergerak dua arah.</p>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm washi-tape-top p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-display text-xl font-bold text-cocoa">Kuis Singkat (3 Pertanyaan) ✨</h3>
+            <span id="quiz-score" class="px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-sm">Skor: 0 / 3</span>
+          </div>
+
+          <div id="quiz-container" class="space-y-5"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 4: PEMANFAATAN TEORI BAHASA FORMAL & AUTOMATA                        -->
+    <!-- ========================================================================= -->
+    <div id="page-pemanfaatan" class="page-view space-y-14">
+      <!-- Page Banner -->
+      <section class="doodle-box bg-creamWarm washi-tape-top washi-tape-mint p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2 bg-mintSoft px-3.5 py-1 rounded-full border border-[#5C4433] font-display font-bold text-xs">
+            ⚙️ MODUL 03 • AUTOMATA IN PRACTICE
+          </div>
+          <div class="flex items-center gap-2 bg-creamBeige px-3 py-1 rounded-full border border-[#5C4433] text-xs font-bold">
+            <span>🐥 Pip: "Teori yang kita pelajari berjalan di balik setiap kode!"</span>
+          </div>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-cocoa">Pemanfaatan Teori Bahasa Formal & Automata di Dunia Nyata</h1>
+        <p class="text-base sm:text-lg text-cocoa/95 leading-relaxed">
+          Dari pencarian teks sederhana (<code class="bg-creamBeige px-1.5 py-0.5 rounded border border-[#5C4433] font-mono text-sm">Ctrl+F</code>), protokol jaringan internet, hingga keamanan database dan arsitektur compiler modern—teori bahasa formal dan automata menentukan mesin mana yang paling cepat, aman, dan tepat untuk setiap pekerjaan.
+        </p>
+      </section>
+
+      <!-- BAGIAN A: PEMANFAATAN REGULAR LANGUAGES & FSA -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-mintSoft border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">A</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Bagian A: Pemanfaatan Regular Languages & Finite State Automata (FSA)</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Mesin dengan Memori Terbatas yang Sangat Cepat & Ringan</p>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-8">
+          <!-- 1. Regex Engine & Cloudflare Case Study -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-mintSoft border border-[#5C4433] font-display font-bold text-xs">1. MESIN REGEX & KEAMANAN PERFORMA</span>
+              <h3 class="font-display text-xl font-bold text-cocoa">Setiap Regex Adalah Finite Automaton</h3>
+              <p class="text-sm sm:text-base text-cocoa/95 leading-relaxed">
+                Ketika kita menulis pola seperti <code class="bg-creamBeige px-2 py-0.5 rounded border border-[#5C4433] font-mono font-bold">[0-9]+(\.[0-9]+)?</code> (menerima <code class="font-bold">42</code>, <code class="font-bold">3.14</code>, tetapi menolak <code class="font-bold">1.2.3</code>), engine regex mengompilasinya menjadi FSA dan membaca input satu karakter demi satu karakter dalam waktu linear.
+              </p>
+              <div class="p-4 rounded-2xl bg-pastelPink/45 border border-[#5C4433] text-xs sm:text-sm space-y-1">
+                <strong class="block text-cocoa">⚠️ Studi Kasus Nyata — Insiden Cloudflare (Juli 2019):</strong>
+                <p class="text-cocoa/95">Satu aturan regex yang buruk pada <em>firewall</em> memicu <em>catastrophic backtracking</em> hingga penggunaan CPU melonjak 100% dan melumpuhkan jaringan Cloudflare secara global selama ±27 menit. Engine berbasis automata murni (seperti <strong>Google RE2</strong> dan <strong>Rust regex</strong>) menjamin pencocokan waktu linear <code class="font-bold">O(n)</code> tanpa risiko backtracking.</p>
+              </div>
+            </div>
+
+            <!-- Interactive Regex / Number FSA Tester -->
+            <div class="lg:col-span-5 doodle-box-sm bg-creamBeige/70 p-5 space-y-3">
+              <span class="font-display font-bold text-xs text-deepBlue block">UJI POLA ANGKA DESIMAL: [0-9]+(\.[0-9]+)?</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="testNumberRegex('42')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-3 py-1 font-mono text-xs font-bold cursor-pointer">42</button>
+                <button type="button" onclick="testNumberRegex('3.14')" class="doodle-btn bg-creamWarm hover:bg-mintSoft px-3 py-1 font-mono text-xs font-bold cursor-pointer">3.14</button>
+                <button type="button" onclick="testNumberRegex('3.')" class="doodle-btn bg-creamWarm hover:bg-pastelPink px-3 py-1 font-mono text-xs font-bold cursor-pointer">3.</button>
+                <button type="button" onclick="testNumberRegex('1.2.3')" class="doodle-btn bg-creamWarm hover:bg-pastelPink px-3 py-1 font-mono text-xs font-bold cursor-pointer">1.2.3</button>
+              </div>
+              <div id="regex-test-result" class="p-3 rounded-xl bg-creamWarm border border-[#5C4433] text-xs sm:text-sm font-medium">
+                Klik salah satu contoh string di atas untuk menguji jalur state FSA!
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Compiler Lexer / Tokenizer -->
+          <div class="doodle-box-sm bg-creamBeige/65 p-5 sm:p-6 space-y-3">
+            <span class="px-3 py-1 rounded-full bg-babyBlue border border-[#5C4433] font-display font-bold text-xs">2. LEXER / TOKENIZER PADA COMPILER</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-cocoa">Mengubah Kode Sumber Menjadi Token (Lex / Flex / JFlex)</h3>
+            <p class="text-sm text-cocoa/95">
+              Tahap pertama setiap compiler adalah <strong>Lexer</strong>. Baris kode <code class="bg-white px-2 py-0.5 rounded border border-[#5C4433] font-mono font-bold">total = price * 1.1;</code> dipindai oleh DFA dalam sekali jalan menjadi deretan token:
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+              <span class="px-2.5 py-1.5 rounded-xl bg-babyBlue border border-[#5C4433]"><strong>ID</strong>: total</span>
+              <span class="px-2.5 py-1.5 rounded-xl bg-pastelPink border border-[#5C4433]"><strong>ASSIGN</strong>: =</span>
+              <span class="px-2.5 py-1.5 rounded-xl bg-babyBlue border border-[#5C4433]"><strong>ID</strong>: price</span>
+              <span class="px-2.5 py-1.5 rounded-xl bg-pastelPink border border-[#5C4433]"><strong>OP</strong>: *</span>
+              <span class="px-2.5 py-1.5 rounded-xl bg-mintSoft border border-[#5C4433]"><strong>NUMBER</strong>: 1.1</span>
+              <span class="px-2.5 py-1.5 rounded-xl bg-pastelYellow border border-[#5C4433]"><strong>SEMI</strong>: ;</span>
+            </div>
+          </div>
+
+          <!-- 3. 6 Everyday FSA Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <div class="doodle-box-sm bg-creamWarm p-4 space-y-1">
+              <h4 class="font-display font-bold text-base text-cocoa">🔍 Pencarian Teks</h4>
+              <p class="text-xs text-cocoa/90"><code class="font-bold">grep</code>, <code class="font-bold">Ctrl+F</code>, dan fitur <em>Find & Replace</em> pada IDE mengompilasi pola pencarian menjadi FSA.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamWarm p-4 space-y-1">
+              <h4 class="font-display font-bold text-base text-cocoa">✅ Validasi Input Form</h4>
+              <p class="text-xs text-cocoa/90">Memeriksa format alamat email, nomor telepon, kode pos, dan format tanggal secara instan.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamWarm p-4 space-y-1">
+              <h4 class="font-display font-bold text-base text-cocoa">🛡️ Intrusion Detection (IDS)</h4>
+              <p class="text-xs text-cocoa/90">Sistem keamanan seperti <strong>Snort</strong> memindai ribuan tanda serangan sekaligus memakai <em>Aho–Corasick automaton</em>.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamWarm p-4 space-y-1">
+              <h4 class="font-display font-bold text-base text-cocoa">🌐 Protokol Jaringan (TCP/TLS)</h4>
+              <p class="text-xs text-cocoa/90">Handshake koneksi TCP (RFC 9293) dan <em>stateful firewall</em> dirancang sebagai mesin state (11 state pada TCP penuh).</p>
+            </div>
+            <div class="doodle-box-sm bg-creamWarm p-4 space-y-1">
+              <h4 class="font-display font-bold text-base text-cocoa">🚦 Sistem Tertanam (Embedded)</h4>
+              <p class="text-xs text-cocoa/90">Pengendali lampu lalu lintas, mesin penjual otomatis (<em>vending machine</em>), lift, dan mesin cuci.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamWarm p-4 space-y-1">
+              <h4 class="font-display font-bold text-base text-cocoa">🎮 Game AI & Alur UI</h4>
+              <p class="text-xs text-cocoa/90">Perilaku musuh game (<em>Patrol → Chase → Attack</em>), wizard checkout aplikasi, dan alur percakapan chatbot.</p>
+            </div>
+          </div>
+
+          <!-- 4. Interactive TCP Connection State Machine -->
+          <div class="doodle-box-sm bg-creamBeige/65 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-deepBlue">STUDI KASUS PROTOKOL JARINGAN</span>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-cocoa">Simulasi Mesin State Koneksi TCP (Client-Side)</h3>
+              </div>
+              <button type="button" onclick="resetTcp()" class="doodle-btn bg-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">↺ Reset ke CLOSED</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 py-2" id="tcp-states-bar">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-creamWarm p-4 rounded-2xl border border-[#5C4433]">
+              <p id="tcp-desc" class="text-xs sm:text-sm font-medium text-cocoa">
+                Status saat ini: <strong>CLOSED</strong>. Klik tombol aksi di samping untuk mensimulasikan transisi state TCP!
+              </p>
+              <button type="button" onclick="nextTcpStep()" id="tcp-next-btn" class="doodle-btn bg-babyBlue px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+                connect / kirim SYN →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN B: PEMANFAATAN CONTEXT-FREE GRAMMARS & PDA -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-pastelPink border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">B</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Bagian B: Pemanfaatan Context-Free Grammars (CFG) & PDA</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Menangani Struktur Bersarang, Rekursi, dan Keamanan Query</p>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <div class="doodle-box-sm bg-pastelPink/40 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-cocoa">⚙️ Parser Bahasa Pemrograman</h4>
+              <p class="text-xs text-cocoa/90">Sintaks C, Java, dan Python didefinisikan dengan CFG; generator seperti <strong>yacc/Bison</strong> dan <strong>ANTLR</strong> membangun parser otomatis.</p>
+            </div>
+            <div class="doodle-box-sm bg-babyBlue/45 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-cocoa">📦 Format Data (JSON & XML)</h4>
+              <p class="text-xs text-cocoa/90">JSON (RFC 8259) memiliki aturan rekursif (<code class="font-bold">value → object | array</code>). Setiap panggilan <code class="font-bold">JSON.parse()</code> menjalankan parser.</p>
+            </div>
+            <div class="doodle-box-sm bg-mintSoft/75 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-cocoa">🗄️ Database & Query SQL</h4>
+              <p class="text-xs text-cocoa/90">Setiap perintah SQL di-parse menjadi pohon sintaks terlebih dahulu sebelum <em>query optimizer</em> menentukan rencana eksekusi tercepat.</p>
+            </div>
+            <div class="doodle-box-sm bg-pastelYellow p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-cocoa">🔒 Keamanan (Cegah SQL Injection)</h4>
+              <p class="text-xs text-cocoa/90">Serangan <em>SQL Injection</em> bekerja dengan mengubah struktur <em>parse tree</em> query. <strong>Parameterized queries</strong> menjaga pohon sintaks tetap terkunci.</p>
+            </div>
+            <div class="doodle-box-sm bg-pastelPurple/70 p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-cocoa">💻 Fitur IDE Modern (Tree-sitter)</h4>
+              <p class="text-xs text-cocoa/90">Fitur <em>autocomplete</em>, garis merah penanda error sintaks, <em>code formatter</em>, dan <em>refactoring</em> bekerja langsung di atas <em>parse tree</em>.</p>
+            </div>
+            <div class="doodle-box-sm bg-creamBeige p-4 space-y-1.5">
+              <h4 class="font-display font-bold text-base text-cocoa">🌍 Standar Protokol Internet</h4>
+              <p class="text-xs text-cocoa/90">Spesifikasi struktur pesan HTTP, URI, dan format email ditulis secara formal menggunakan tata bahasa <strong>ABNF</strong> di dokumen RFC.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN C: BAGAIMANA SEMUANYA BEKERJA SAMA (COMPILER PIPELINE & CHOOSING THE RIGHT TOOL) -->
+      <section class="space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-babyBlue border border-[#5C4433] font-display font-bold text-xl flex items-center justify-center shadow-[0_2px_6px_rgba(163,191,209,0.25)]">C</span>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Bagian C: Alur Kerja Terpadu & Memilih Alat yang Tepat</h2>
+            <p class="text-sm font-semibold text-cocoa/80">Pipeline Compiler & Tabel Perbandingan Pemilihan Mesin Automata</p>
+          </div>
+        </div>
+
+        <div class="doodle-box bg-creamWarm p-6 sm:p-8 space-y-8">
+          <!-- 4-Stage Compiler Pipeline -->
+          <div class="space-y-3">
+            <h3 class="font-display text-xl font-bold text-cocoa">Bagaimana Mereka Bekerja Sama: Compiler Pipeline</h3>
+            <p class="text-sm text-cocoa/90">Setiap tahap kompilasi menggunakan mesin paling sederhana yang sanggup menyelesaikan tugasnya (lebih cepat dan mudah dibuktikan kebenarannya):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+              <div class="doodle-box-sm bg-mintSoft/85 p-4 space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4433] font-bold text-[11px]">Tahap 1 • Regular (FSA)</span>
+                <h4 class="font-display font-bold text-base text-cocoa">Lexer (Tokenisasi)</h4>
+                <p class="text-cocoa/90">Mengubah aliran karakter kode sumber menjadi token melalui aturan regex.</p>
+              </div>
+              <div class="doodle-box-sm bg-pastelPink/80 p-4 space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4433] font-bold text-[11px]">Tahap 2 • Context-Free (PDA)</span>
+                <h4 class="font-display font-bold text-base text-cocoa">Parser (Parse Tree)</h4>
+                <p class="text-cocoa/90">Menyusun token menjadi pohon struktur sintaks bersarang berdasarkan CFG.</p>
+              </div>
+              <div class="doodle-box-sm bg-pastelYellow p-4 space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4433] font-bold text-[11px]">Tahap 3 • Beyond CFG</span>
+                <h4 class="font-display font-bold text-base text-cocoa">Semantic Analysis</h4>
+                <p class="text-cocoa/90">Memeriksa tipe data, cakupan variabel (<em>scope</em>), dan apakah variabel sudah dideklarasikan.</p>
+              </div>
+              <div class="doodle-box-sm bg-babyBlue p-4 space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-white border border-[#5C4433] font-bold text-[11px]">Tahap 4 • Turing-Complete</span>
+                <h4 class="font-display font-bold text-base text-cocoa">Code Generation</h4>
+                <p class="text-cocoa/90">Menghasilkan kode mesin atau <em>bytecode</em> yang siap dieksekusi komputer.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Choosing the Right Tool Table -->
+          <div class="overflow-x-auto doodle-box-sm bg-creamWarm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-babyBlue border-b border-[#5C4433] font-display text-cocoa">
+                  <th class="p-3.5">Aspek</th>
+                  <th class="p-3.5">Regular (Type 3)</th>
+                  <th class="p-3.5">Context-Free (Type 2)</th>
+                  <th class="p-3.5">Unrestricted (Type 0)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#5C4433]/20 font-medium">
+                <tr class="bg-creamWarm">
+                  <td class="p-3.5 font-bold">Mesin Pengenal</td>
+                  <td class="p-3.5">Finite State Automaton (FSA)</td>
+                  <td class="p-3.5">Pushdown Automaton (PDA)</td>
+                  <td class="p-3.5">Turing Machine (TM)</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="p-3.5 font-bold">Memori</td>
+                  <td class="p-3.5">Hanya state saat ini</td>
+                  <td class="p-3.5">State + 1 Stack tak terbatas</td>
+                  <td class="p-3.5">Pita baca-tulis tak terbatas (2 arah)</td>
+                </tr>
+                <tr class="bg-creamWarm">
+                  <td class="p-3.5 font-bold">Sangat Cocok Untuk</td>
+                  <td class="p-3.5">Pola datar, token, state protokol</td>
+                  <td class="p-3.5">Struktur bersarang & rekursif</td>
+                  <td class="p-3.5">Komputasi umum & eksekusi program penuh</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="p-3.5 font-bold">Contoh Alat / Penerapan</td>
+                  <td class="p-3.5">Regex (RE2), grep, lex/flex, TCP</td>
+                  <td class="p-3.5">yacc/Bison, ANTLR, Tree-sitter, JSON</td>
+                  <td class="p-3.5">Interpreter / runtime bahasa pemrograman</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
 
   </main>
 
@@ -866,7 +1549,7 @@
   <footer class="border-t border-[rgba(110,86,70,0.35)] bg-skySoft py-8 px-4 text-center">
     <div class="max-w-4xl mx-auto space-y-2">
       <p class="font-display font-bold text-lg text-cocoa">
-        Unrestricted Grammar (Tata Bahasa Tipe 0) — Teori Bahasa dan Automata
+        Portal Belajar Teori Bahasa Formal & Automata
       </p>
       <p class="text-sm font-semibold text-cocoa/85">
         Disusun oleh <strong>Belia Atalie Muthmainnah</strong> (NIM: <strong>D121251053</strong>)
@@ -876,31 +1559,225 @@
 
   <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
   <script>
-    // 0. Video Penjelasan Chapter Seek (Google Drive Preview)
-    const introVideo = document.getElementById('intro-lesson-video');
-    const GDRIVE_PREVIEW_URL = 'https://drive.google.com/file/d/1kXcVerM9qNmOXfbEwy1w9350ODf8IvKW/preview';
+    // ==================== SPA PAGE ROUTER ====================
+    const validPages = ['home', 'cfl', 'unrestricted', 'pemanfaatan'];
 
-    function seekIntroVideo(seconds) {
-      if (!introVideo) return;
-      introVideo.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      introVideo.src = seconds > 0 ? `${GDRIVE_PREVIEW_URL}?t=${seconds}` : GDRIVE_PREVIEW_URL;
+    function navigateTo(pageId, updateHash = true) {
+      if (!validPages.includes(pageId)) pageId = 'home';
+
+      validPages.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        const btn = document.getElementById(`nav-btn-${p}`);
+        if (el) {
+          el.classList.toggle('active', p === pageId);
+        }
+        if (btn) {
+          btn.classList.toggle('nav-tab-active', p === pageId);
+        }
+      });
+
+      if (updateHash) {
+        window.history.replaceState(null, '', `#${pageId}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 1. Hero Bunny Interactive Speech Tips
-    const bunnyTips = [
-      "Ingat kata kuncinya: 'Unrestricted' berarti panjang string bebas bertambah, tetap, atau menyusut!",
-      "Satu-satunya syarat aturan produksi α → β adalah: sisi kiri (α) wajib punya minimal satu huruf kapital (variabel).",
-      "Di Klasifikasi Chomsky, Unrestricted Grammar ada di puncak (Type 0) dan mencakup seluruh tipe di bawahnya.",
-      "Mesin pengenal Unrestricted Grammar adalah Turing Machine yang punya pita baca-tulis tak terbatas!"
+    window.addEventListener('hashchange', () => {
+      const hashPage = window.location.hash.replace('#', '');
+      if (validPages.includes(hashPage)) {
+        navigateTo(hashPage, false);
+      }
+    });
+
+    // ==================== PAGE 2 (CFL): CNF SIMPLIFICATION STEPPER ====================
+    const cnfSteps = [
+      {
+        badge: "Tahap 1 — Hilangkan Produksi ε (Nullable)",
+        title: "Menghapus Produksi String Kosong (ε)",
+        rules: ["Awal: S → dA | Bd,  A → bc | ε,  B → c", "Hasil: S → dA | d | Bd,  A → bc,  B → c"],
+        desc: "Variabel A bersifat nullable karena memiliki A → ε (dan juga A → bc). Maka setiap kemunculan A di sisi kanan (S → dA) digandakan dengan versi tanpa A (S → d), lalu aturan A → ε dihapus."
+      },
+      {
+        badge: "Tahap 2 — Hilangkan Produksi Unit (A → B)",
+        title: "Mengganti Produksi Satu Variabel Tunggal",
+        rules: ["Awal: S → Cba | D,  D → E | SABC,  E → gh", "Hasil: S → Cba | gh | SABC,  D → gh | SABC,  E → gh"],
+        desc: "Produksi dimana ruas kiri dan kanan hanya 1 variabel (seperti D → E dan S → D) menambah kerumitan pohon. Penggantian dilakukan dari rantai terbawah (E → gh) naik ke atas."
+      },
+      {
+        badge: "Tahap 3 — Hilangkan Produksi Useless",
+        title: "Membuang Variabel Tanpa Terminal & Tak Tercapai",
+        rules: ["Awal: S → aB,  A → bcD,  B → Ce | Ab,  C → bCb | ab", "Hasil: S → aB,  B → Ce,  C → bCb | ab"],
+        desc: "Variabel D tidak punya penurunan sehingga A → bcD gagal menuju terminal, berakibat B → Ab ikut useless dan dihapus. Produksi yang tidak pernah tercapai dari S juga dibuang."
+      },
+      {
+        badge: "Tahap 4 — Chomsky Normal Form (CNF)",
+        title: "Bentuk Akhir CNF: A → BC atau A → a",
+        rules: ["Contoh CNF:  A → BC,  A → b,  B → a,  C → BA | d"],
+        desc: "Setelah penyederhanaan selesai, setiap aturan produksi diubah sehingga ruas kanannya tepat terdiri dari 2 variabel (A → BC) atau 1 terminal tunggal (A → a) dengan memunculkan variabel pembantu baru bila perlu."
+      }
     ];
-    let tipIdx = 0;
-    function cycleBunnyTip() {
-      tipIdx = (tipIdx + 1) % bunnyTips.length;
-      const speechEl = document.getElementById('hero-bunny-speech');
-      speechEl.textContent = `"${bunnyTips[tipIdx]}"`;
+    let currentCnfStep = 0;
+
+    function renderCnfStep() {
+      const s = cnfSteps[currentCnfStep];
+      const box = document.getElementById('cnf-stepper-box');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-0.5 rounded-full bg-pastelPink border border-[#5C4433] text-xs font-bold">${s.badge}</span>
+          <span class="text-xs font-bold text-cocoa/70">Langkah ${currentCnfStep + 1} dari ${cnfSteps.length}</span>
+        </div>
+        <h4 class="font-display text-lg font-bold text-cocoa">${s.title}</h4>
+        <div class="space-y-1.5 font-mono text-xs sm:text-sm">
+          ${s.rules.map(r => `<div class="bg-skyPolka/65 px-3 py-2 rounded-xl border border-[#5C4433] font-bold">${r}</div>`).join('')}
+        </div>
+        <p class="text-sm text-cocoa/95 leading-relaxed">${s.desc}</p>
+      `;
+    }
+    function nextCnfStep() {
+      currentCnfStep = (currentCnfStep + 1) % cnfSteps.length;
+      renderCnfStep();
+    }
+    function prevCnfStep() {
+      currentCnfStep = (currentCnfStep - 1 + cnfSteps.length) % cnfSteps.length;
+      renderCnfStep();
+    }
+    renderCnfStep();
+
+    // ==================== PAGE 2 (CFL): PDA STACK SIMULATOR ====================
+    const pdaPresets = {
+      valid: [
+        { input: ['{', '[', '(', ')', ']', '}'], idx: -1, stack: [], status: 'BERJALAN', desc: 'Input "{[()]}" siap dipindai. Stack masih kosong.' },
+        { input: ['{', '[', '(', ')', ']', '}'], idx: 0, stack: ['{'], status: 'BERJALAN', desc: 'Membaca "{": kurung pembuka → PUSH "{" ke puncak stack.' },
+        { input: ['{', '[', '(', ')', ']', '}'], idx: 1, stack: ['{', '['], status: 'BERJALAN', desc: 'Membaca "[": kurung pembuka → PUSH "[" ke puncak stack.' },
+        { input: ['{', '[', '(', ')', ']', '}'], idx: 2, stack: ['{', '[', '('], status: 'BERJALAN', desc: 'Membaca "(": kurung pembuka → PUSH "(" ke puncak stack.' },
+        { input: ['{', '[', '(', ')', ']', '}'], idx: 3, stack: ['{', '['], status: 'BERJALAN', desc: 'Membaca ")": cocok dengan puncak stack "(" → POP "(" dari stack!' },
+        { input: ['{', '[', '(', ')', ']', '}'], idx: 4, stack: ['{'], status: 'BERJALAN', desc: 'Membaca "]": cocok dengan puncak stack "[" → POP "[" dari stack!' },
+        { input: ['{', '[', '(', ')', ']', '}'], idx: 5, stack: [], status: 'ACCEPT ✔', desc: 'Membaca "}": cocok dengan "{" → POP "{". Input habis dan stack kosong → ACCEPT!' }
+      ],
+      invalid: [
+        { input: ['(', ']'], idx: -1, stack: [], status: 'BERJALAN', desc: 'Input "(]" siap dipindai oleh PDA.' },
+        { input: ['(', ']'], idx: 0, stack: ['('], status: 'BERJALAN', desc: 'Membaca "(": kurung pembuka → PUSH "(" ke stack.' },
+        { input: ['(', ']'], idx: 1, stack: ['('], status: 'REJECT ✘', desc: 'Membaca "]": puncak stack adalah "(", tidak cocok dengan "]"! PDA langsung menolak string (REJECT).' }
+      ],
+      anbn: [
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: -1, stack: [], status: 'BERJALAN', desc: 'Menguji bahasa L = { aⁿbⁿ } pada input "aaabbb".' },
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: 0, stack: ['A'], status: 'BERJALAN', desc: 'Membaca "a" ke-1 → PUSH penanda A ke stack.' },
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: 1, stack: ['A', 'A'], status: 'BERJALAN', desc: 'Membaca "a" ke-2 → PUSH penanda A ke stack.' },
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: 2, stack: ['A', 'A', 'A'], status: 'BERJALAN', desc: 'Membaca "a" ke-3 → PUSH penanda A ke stack (total 3 A).' },
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: 3, stack: ['A', 'A'], status: 'BERJALAN', desc: 'Membaca "b" ke-1 → POP satu A dari stack.' },
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: 4, stack: ['A'], status: 'BERJALAN', desc: 'Membaca "b" ke-2 → POP satu A dari stack.' },
+        { input: ['a', 'a', 'a', 'b', 'b', 'b'], idx: 5, stack: [], status: 'ACCEPT ✔', desc: 'Membaca "b" ke-3 → POP A terakhir. Stack kosong tepat saat input selesai → ACCEPT!' }
+      ]
+    };
+
+    let currentPdaKey = 'valid';
+    let pdaStepIdx = 0;
+
+    function renderPDA() {
+      const frame = pdaPresets[currentPdaKey][pdaStepIdx];
+      const badge = document.getElementById('pda-status-badge');
+      const cells = document.getElementById('pda-input-cells');
+      const stackView = document.getElementById('pda-stack-view');
+      const desc = document.getElementById('pda-desc');
+      if (!badge || !cells || !stackView || !desc) return;
+
+      badge.textContent = frame.status;
+      badge.className = `px-2.5 py-0.5 rounded-full border border-[#5C4433] font-bold ${
+        frame.status.includes('ACCEPT') ? 'bg-mintSoft' : frame.status.includes('REJECT') ? 'bg-pastelPink' : 'bg-babyBlue'
+      }`;
+      desc.textContent = frame.desc;
+
+      cells.innerHTML = frame.input.map((ch, i) => `
+        <span class="w-10 h-10 rounded-xl border border-[#5C4433] font-display font-bold text-lg flex items-center justify-center transition ${
+          i === frame.idx ? 'bg-pastelPink scale-110 shadow-sm' : i < frame.idx ? 'bg-creamBeige opacity-60' : 'bg-white'
+        }">${ch}</span>
+      `).join('');
+
+      if (frame.stack.length === 0) {
+        stackView.innerHTML = `<span class="text-xs font-semibold text-cocoa/60 my-auto">[ Stack Kosong ]</span>`;
+      } else {
+        stackView.innerHTML = frame.stack.map((item, idx) => `
+          <div class="w-full py-1.5 rounded-lg border border-[#5C4433] text-center font-display font-bold text-sm ${
+            idx === frame.stack.length - 1 ? 'bg-babyBlue' : 'bg-creamWarm'
+          }">${item}</div>
+        `).join('');
+      }
     }
 
-    // 2. Interactive Chomsky Hierarchy Details
+    function loadPdaPreset(key) {
+      currentPdaKey = key;
+      pdaStepIdx = 0;
+      renderPDA();
+    }
+    function stepPDA() {
+      const list = pdaPresets[currentPdaKey];
+      if (pdaStepIdx < list.length - 1) {
+        pdaStepIdx++;
+        renderPDA();
+      }
+    }
+    function resetPDA() {
+      pdaStepIdx = 0;
+      renderPDA();
+    }
+    renderPDA();
+
+    // CFL Mini Quiz
+    const cflQuestions = [
+      {
+        q: "1. Mengapa Finite State Automaton (FSA) tidak mampu mengenali bahasa L = { aⁿbⁿ | n ≥ 0 }?",
+        options: [
+          "Karena FSA hanya punya state terbatas dan tidak memiliki memori stack untuk menghitung jumlah 'a'",
+          "Karena huruf 'a' dan 'b' bukan simbol terminal",
+          "Karena L = { aⁿbⁿ } hanya bisa dikenali oleh Turing Machine"
+        ],
+        answer: 0
+      },
+      {
+        q: "2. Dalam penyederhanaan Context-Free Grammar menuju Chomsky Normal Form (CNF), urutan penghapusan yang benar adalah...",
+        options: [
+          "Produksi Useless → Produksi Unit → Produksi ε",
+          "Produksi ε → Produksi Unit → Produksi Useless",
+          "Produksi Unit → Produksi ε → Produksi Useless"
+        ],
+        answer: 1
+      }
+    ];
+    const cflUserAnswers = new Array(cflQuestions.length).fill(null);
+
+    function renderCflQuiz() {
+      const container = document.getElementById('cfl-quiz-container');
+      if (!container) return;
+      container.innerHTML = cflQuestions.map((item, qIdx) => `
+        <div class="p-4 rounded-2xl bg-creamWarm border border-[#5C4433] space-y-2.5">
+          <p class="font-display font-bold text-sm sm:text-base text-cocoa">${item.q}</p>
+          <div class="space-y-2">
+            ${item.options.map((opt, oIdx) => {
+              let btnStyle = "bg-creamBeige/60 hover:bg-babyBlue/45";
+              if (cflUserAnswers[qIdx] !== null) {
+                if (oIdx === item.answer) btnStyle = "bg-mintSoft font-bold";
+                else if (oIdx === cflUserAnswers[qIdx]) btnStyle = "bg-pastelPink/80 line-through";
+              }
+              return `
+                <button type="button" onclick="answerCflQuiz(${qIdx}, ${oIdx})" class="w-full text-left px-3.5 py-2 rounded-xl border border-[#5C4433] text-xs sm:text-sm transition cursor-pointer ${btnStyle}">
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    function answerCflQuiz(qIdx, oIdx) {
+      cflUserAnswers[qIdx] = oIdx;
+      const score = cflUserAnswers.reduce((acc, ans, idx) => acc + (ans === cflQuestions[idx].answer ? 1 : 0), 0);
+      document.getElementById('cfl-quiz-score').textContent = `Skor: ${score} / ${cflQuestions.length}`;
+      renderCflQuiz();
+    }
+    renderCflQuiz();
+
+    // ==================== PAGE 3 (UNRESTRICTED GRAMMAR) ====================
     const chomskyData = [
       {
         badge: "TYPE 0 — UNRESTRICTED GRAMMAR",
@@ -943,6 +1820,7 @@
     function selectChomsky(idx) {
       const data = chomskyData[idx];
       const card = document.getElementById('chomsky-detail-card');
+      if (!card) return;
       card.innerHTML = `
         <div class="inline-block px-3 py-1 rounded-full ${data.bg} border border-[#6E5646] font-display font-bold text-xs">
           ${data.badge}
@@ -970,6 +1848,7 @@
 
       for (let i = 0; i < 4; i++) {
         const btn = document.getElementById(`tier-btn-${i}`);
+        if (!btn) continue;
         if (i === idx) {
           btn.style.transform = "translateX(5px)";
           btn.style.boxShadow = "0 4px 10px rgba(163, 191, 209, 0.35), 2px 3px 0 rgba(168, 149, 136, 0.25)";
@@ -981,7 +1860,6 @@
     }
     selectChomsky(0);
 
-    // 3. Rule Validator Function
     function checkRule(ruleText, isValid, message) {
       const box = document.getElementById('rule-feedback');
       const text = document.getElementById('rule-feedback-text');
@@ -991,7 +1869,6 @@
       text.innerHTML = `<strong>[${ruleText}]</strong> — ${message}`;
     }
 
-    // 4. Derivation Stepper Logic
     const derivSteps = [
       {
         tokens: [{ text: 'S', isVar: true }],
@@ -1058,7 +1935,6 @@
     }
     renderDeriv();
 
-    // 5. Turing Machine Interactive Tape Simulator
     const tmPresets = {
       valid: [
         { tape: ['a', 'a', 'b', 'b', '␣'], head: 0, state: 'q0', action: 'Mulai', status: 'BERJALAN', desc: 'Input "aabb" dimuat pada pita. Head berada di sel #0 membaca simbol "a".' },
@@ -1162,7 +2038,6 @@
     }
     renderTM();
 
-    // 6. Interactive Mini Quiz
     const quizQuestions = [
       {
         q: "1. Mengapa Unrestricted Grammar disebut sebagai tata bahasa 'tanpa pembatasan' (Type 0)?",
@@ -1208,7 +2083,7 @@
                 else if (oIdx === userAnswers[qIdx]) btnStyle = "bg-pastelPink/80 line-through";
               }
               return `
-                <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-left px-4 py-2.5 rounded-xl border border-[#5C4433] text-sm sm:text-base transition cursor-pointer ${btnStyle}">
+                <button type="button" onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-left px-4 py-2.5 rounded-xl border border-[#5C4433] text-sm sm:text-base transition cursor-pointer ${btnStyle}">
                   ${opt}
                 </button>
               `;
@@ -1226,6 +2101,57 @@
     }
 
     renderQuiz();
+
+    // ==================== PAGE 4 (PEMANFAATAN): REGEX & TCP SIMULATORS ====================
+    function testNumberRegex(str) {
+      const regex = /^[0-9]+(\.[0-9]+)?$/;
+      const ok = regex.test(str);
+      const el = document.getElementById('regex-test-result');
+      el.className = `p-3 rounded-xl border border-[#5C4433] text-xs sm:text-sm font-medium ${ok ? 'bg-mintSoft' : 'bg-pastelPink/80'}`;
+      el.innerHTML = ok
+        ? `<strong>"${str}" → ACCEPT ✔</strong> — FSA berakhir di accepting state (q1 atau q3).`
+        : `<strong>"${str}" → REJECT ✘</strong> — Karakter tidak memiliki transisi yang sah pada FSA.`;
+    }
+
+    const tcpFlow = [
+      { state: "CLOSED", nextLabel: "connect / kirim SYN →", desc: "Status awal: CLOSED (belum ada koneksi aktif)." },
+      { state: "SYN_SENT", nextLabel: "terima SYN+ACK / kirim ACK →", desc: "Client mengirim paket SYN dan menunggu balasan server di state SYN_SENT." },
+      { state: "ESTABLISHED", nextLabel: "close / kirim FIN →", desc: "Koneksi terbentuk (ESTABLISHED)! Paket data dapat dikirim dua arah." },
+      { state: "FIN_WAIT_1", nextLabel: "terima ACK →", desc: "Client menutup koneksi (kirim FIN) dan masuk ke FIN_WAIT_1." },
+      { state: "FIN_WAIT_2", nextLabel: "terima FIN / kirim ACK →", desc: "Menunggu paket FIN dari server di state FIN_WAIT_2." },
+      { state: "TIME_WAIT", nextLabel: "timeout → CLOSED", desc: "Semua paket selesai dikonfirmasi. Setelah timeout, kembali ke CLOSED." }
+    ];
+    let tcpIdx = 0;
+
+    function renderTcp() {
+      const bar = document.getElementById('tcp-states-bar');
+      const desc = document.getElementById('tcp-desc');
+      const btn = document.getElementById('tcp-next-btn');
+      if (!bar || !desc || !btn) return;
+
+      bar.innerHTML = tcpFlow.map((s, i) => `
+        <span class="px-3 py-1.5 rounded-xl border border-[#5C4433] font-mono text-xs font-bold transition ${
+          i === tcpIdx ? 'bg-babyBlue scale-105 shadow-sm' : 'bg-creamWarm opacity-75'
+        }">${s.state}</span>
+        ${i < tcpFlow.length - 1 ? '<span class="text-xs font-bold text-cocoa/60">→</span>' : ''}
+      `).join('');
+
+      desc.innerHTML = `Status saat ini: <strong>${tcpFlow[tcpIdx].state}</strong> — ${tcpFlow[tcpIdx].desc}`;
+      btn.textContent = tcpFlow[tcpIdx].nextLabel;
+    }
+    function nextTcpStep() {
+      tcpIdx = (tcpIdx + 1) % tcpFlow.length;
+      renderTcp();
+    }
+    function resetTcp() {
+      tcpIdx = 0;
+      renderTcp();
+    }
+    renderTcp();
+
+    // Initialize initial route from URL hash if present
+    const initialHash = window.location.hash.replace('#', '');
+    navigateTo(validPages.includes(initialHash) ? initialHash : 'home', false);
   </script>
 </body>
 </html>
